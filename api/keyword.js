@@ -123,7 +123,9 @@ function kakaoReply(text, withButtons = true) {
 }
 
 async function handle(body, env, fetchImpl) {
-  const utterance = body && body.userRequest && body.userRequest.utterance;
+  // 챗봇 블록의 파라미터(keyword)로 받은 값이 있으면 그걸 쓰고, 없으면 사용자가 보낸 문장을 씁니다.
+  const param = body && body.action && body.action.params && body.action.params.keyword;
+  const utterance = param || (body && body.userRequest && body.userRequest.utterance);
   const keyword = extractKeyword(utterance);
   if (!keyword) {
     return kakaoReply("조회할 키워드를 보내주세요.\n예: 검색량 강남 필라테스", false);
