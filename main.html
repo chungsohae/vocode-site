@@ -2,128 +2,684 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-<title>VMcode One-Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VMcode 무료 자료실 | 대표님을 위한 마케팅 가이드 PDF</title>
+<meta name="description" content="블로그 자동화, 플레이스 대표키워드 설정법 등 마케팅에 바로 쓰는 방법을 PDF로 정리해 무료로 보내드립니다." />
+<meta property="og:title" content="VMcode 무료 자료실" />
+<meta property="og:description" content="마케팅, 맡기기 전에 먼저 알아두세요. 현장에서 쓰는 방법을 PDF로 무료로 보내드립니다." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-  html, body { 
-    margin:0; padding:0; height:100%;
-    background:#000; color:#fff;
-    font-family:sans-serif;
-    overflow-x:hidden;
-    scroll-behavior:smooth;
-    text-align:center;
-    box-sizing: border-box;
+  /* ---------- 토큰 ---------- */
+  :root{
+    --black:#000;
+    --paper:#ECEEF1;      /* 자료실 바탕: 차가운 사무용 회색 */
+    --sheet:#FFFFFF;      /* 문서 한 장 */
+    --ink:#16181D;        /* 본문 글자 */
+    --muted:#5B616E;      /* 보조 글자 */
+    --line:#D5D9DF;
+    --red:#EF4444;        /* 인트로와 이어지는 브랜드 색 */
+    --amber:#F59E0B;
+    --marker:#FFE45C;     /* 형광펜 */
+    --kakao:#FEE500;
+    --brand:linear-gradient(90deg,var(--red),var(--amber));
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    color:var(--ink);background:var(--paper);
+    line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- 버튼 ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font:inherit;font-weight:700;font-size:1rem;text-decoration:none;
+    padding:14px 22px;border-radius:10px;border:0;cursor:pointer;
+    transition:transform .15s ease, background-color .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-kakao{background:var(--kakao);color:#191600}
+  .btn-kakao:hover{background:#f5dc00}
+  .btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+  .btn-ink{background:var(--ink);color:#fff}
+  .btn-ink:hover{background:#000}
+  .kakao-icon{width:18px;height:18px;flex:none}
+
+  /* ---------- 헤더 ---------- */
+  .top{
+    position:sticky;top:0;z-index:20;
+    background:rgba(0,0,0,.82);backdrop-filter:saturate(1.4) blur(10px);
+    color:#fff;
+  }
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
+  .logo b{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .top nav{display:flex;gap:22px;align-items:center;font-size:.95rem}
+  .top nav a{text-decoration:none;opacity:.8}
+  .top nav a:hover{opacity:1}
+  .top nav .btn{padding:8px 14px;font-size:.9rem;opacity:1}
+
+  /* ---------- 히어로 (인트로 영상의 검정에서 이어짐) ---------- */
+  .hero{background:var(--black);color:#fff;overflow:hidden}
+  .hero .wrap{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
+    min-height:min(calc(100vh - 60px),860px);padding-top:56px;padding-bottom:72px;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem,5.4vw,4.4rem);line-height:1.12;letter-spacing:-.045em;font-weight:800;
+  }
+  .hero .lead{margin-top:22px;font-size:clamp(1.02rem,1.6vw,1.2rem);color:#C9CDD4;max-width:30em}
+  .now{
+    margin-top:30px;display:inline-flex;gap:10px;align-items:baseline;
+    font-size:.98rem;color:#9CA3AF;
+  }
+  .now strong{
+    color:#fff;font-weight:700;display:inline-block;min-width:9.5em;
+    transition:opacity .25s ease;
+  }
+  .hero .actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+
+  /* 히어로의 PDF 더미 */
+  .stack{position:relative;height:min(560px,70vh);min-height:460px}
+  .stack .doc{position:absolute;width:min(300px,62%);top:50%;left:50%}
+  .stack .doc:nth-child(1){transform:translate(-92%,-46%) rotate(-9deg)}
+  .stack .doc:nth-child(2){transform:translate(-18%,-58%) rotate(6deg)}
+  .stack .doc:nth-child(3){transform:translate(-55%,-40%) rotate(-1.5deg)}
+  @media (prefers-reduced-motion:no-preference){
+    .stack .doc{animation:deal .9s cubic-bezier(.2,.8,.2,1) both}
+    .stack .doc:nth-child(1){animation-delay:.05s}
+    .stack .doc:nth-child(2){animation-delay:.18s}
+    .stack .doc:nth-child(3){animation-delay:.31s}
+    @keyframes deal{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
   }
 
-  section { 
-    width:100%;
-    max-width:800px;
-    margin:0 auto;
-    padding:2rem 1rem; /* ✅ 좌우 여백 1rem */
-    box-sizing: border-box; /* ✅ 패딩 포함 */
+  /* ---------- 문서 표지 (CSS로 그린 PDF) ---------- */
+  .doc{
+    aspect-ratio:1/1.414;background:var(--sheet);color:var(--ink);
+    border-radius:3px;position:relative;overflow:hidden;
+    box-shadow:0 1px 0 rgba(0,0,0,.06),0 18px 40px -12px rgba(0,0,0,.45);
+    display:flex;flex-direction:column;padding:9% 9% 8%;
+  }
+  .doc::before{ /* 상단 브랜드 띠 */
+    content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--brand);
+  }
+  .doc .d-top{display:flex;justify-content:space-between;font-size:.62em;color:var(--muted);font-weight:600}
+  .doc .d-title{margin-top:auto;font-weight:800;letter-spacing:-.04em;line-height:1.18;font-size:1.55em}
+  .doc .d-sub{margin-top:.6em;font-size:.68em;color:var(--muted);line-height:1.5}
+  .doc .d-foot{
+    margin-top:1.4em;padding-top:.8em;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;font-size:.6em;color:var(--muted)
+  }
+  .doc .d-art{flex:1;display:flex;align-items:center;justify-content:center;padding:8% 0}
+  .stack .doc{font-size:clamp(13px,1.5vw,17px)}
+
+  /* 표지 일러스트: 키워드 검색창 */
+  .art-search{width:100%}
+  .art-search .bar{
+    border:2px solid var(--ink);border-radius:999px;padding:.45em .9em;font-size:.72em;font-weight:700;
+    display:flex;justify-content:space-between;align-items:center
+  }
+  .art-search .bar i{width:.8em;height:.8em;border:2px solid var(--ink);border-radius:50%;position:relative}
+  .art-search ul{list-style:none;margin-top:.7em;font-size:.62em;color:var(--muted)}
+  .art-search li{padding:.28em .9em}
+  .art-search mark{background:linear-gradient(transparent 45%,var(--marker) 45%);color:var(--ink);font-weight:700}
+
+  /* 표지 일러스트: 자동화 흐름 */
+  .art-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.35em;width:100%;font-size:.58em;font-weight:700;text-align:center}
+  .art-flow span{border:2px solid var(--ink);border-radius:8px;padding:.7em .2em}
+  .art-flow span.on{background:var(--ink);color:#fff}
+  .art-flow em{font-style:normal;color:var(--red)}
+
+  /* 표지 일러스트: 체크리스트 */
+  .art-check{list-style:none;width:100%;font-size:.62em}
+  .art-check li{display:flex;gap:.6em;align-items:center;padding:.38em 0;border-bottom:1px dashed var(--line)}
+  .art-check li::before{content:"";width:1em;height:1em;border:2px solid var(--ink);border-radius:3px;flex:none}
+  .art-check li.done::before{background:var(--ink);box-shadow:inset 0 0 0 2px #fff}
+
+  /* 표지 일러스트: 말풍선 */
+  .art-reply{width:100%;font-size:.6em;display:flex;flex-direction:column;gap:.5em}
+  .art-reply p{background:var(--paper);border-radius:10px 10px 10px 2px;padding:.6em .8em;max-width:85%}
+  .art-reply p.me{align-self:flex-end;background:var(--ink);color:#fff;border-radius:10px 10px 2px 10px}
+
+  /* ---------- 공통 섹션 ---------- */
+  .sec{padding:104px 0;scroll-margin-top:60px}
+  .sec-head{max-width:640px;margin-bottom:48px}
+  .sec-head h2{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.22;letter-spacing:-.04em;font-weight:800}
+  .sec-head p{margin-top:14px;color:var(--muted);font-size:1.05rem}
+
+  /* ---------- 자료실 ---------- */
+  .library{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .item{display:flex;flex-direction:column}
+  .item .doc{font-size:clamp(12px,1.25vw,15px)}
+  .item .doc{box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 28px -14px rgba(22,24,29,.35)}
+  .item .meta{margin-top:18px;flex:1;display:flex;flex-direction:column}
+  .item h3{font-size:1.08rem;letter-spacing:-.02em;line-height:1.35}
+  .item .for{margin-top:4px;font-size:.88rem;color:var(--muted)}
+  .item ul{margin:12px 0 16px 1.1em;font-size:.9rem;color:#3A3F49}
+  .item ul li{margin:2px 0}
+  .item .btn{margin-top:auto;justify-content:center;width:100%;padding:12px 16px;font-size:.95rem}
+  .item.soon .doc{filter:grayscale(1);opacity:.55}
+  .item.soon .btn{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line);cursor:default}
+  .badge{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:6px;background:#fff;color:var(--muted);margin-bottom:8px;align-self:flex-start}
+  .badge.open{background:var(--ink);color:#fff}
+
+  /* ---------- 미리보기 (형광펜 친 문서 한 장) ---------- */
+  .preview{background:#fff}
+  .preview .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+  .preview .sec-head{position:sticky;top:100px;margin-bottom:0}
+  .sheet{
+    background:#fff;border:1px solid var(--line);border-radius:4px;
+    padding:48px 52px;box-shadow:0 30px 60px -30px rgba(22,24,29,.35);
+    position:relative;
+  }
+  .sheet::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--brand);border-radius:4px 4px 0 0}
+  .sheet .s-meta{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between}
+  .sheet h3{margin-top:18px;font-size:1.6rem;letter-spacing:-.035em;line-height:1.3}
+  .sheet ol{list-style:none;counter-reset:step;margin-top:28px}
+  .sheet ol > li{counter-increment:step;position:relative;padding:0 0 26px 52px}
+  .sheet ol > li::before{
+    content:counter(step);position:absolute;left:0;top:-2px;
+    width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;
+    font-weight:800;display:grid;place-items:center;font-size:.95rem
+  }
+  .sheet ol > li h4{font-size:1.08rem;letter-spacing:-.02em}
+  .sheet ol > li p{margin-top:4px;color:#3A3F49;font-size:.97rem}
+  .sheet mark{background:linear-gradient(transparent 55%,var(--marker) 55%);color:inherit;padding:0 2px}
+  .sheet .ex{
+    margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;
+  }
+  .sheet .ex span{font-size:.85rem;background:var(--paper);border-radius:6px;padding:3px 10px}
+  .sheet .ex span.no{text-decoration:line-through;color:var(--muted)}
+  .sheet .fade{
+    position:relative;margin-top:-10px;padding-top:70px;text-align:center;
+    background:linear-gradient(rgba(255,255,255,0),#fff 55%);
+  }
+  .sheet .fade p{font-size:.95rem;color:var(--muted);margin-bottom:14px}
+
+  /* ---------- 받는 방법 ---------- */
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:2px solid var(--ink)}
+  .steps li{counter-increment:s;padding:22px 24px 0 0}
+  .steps li::before{content:counter(s);display:block;font-size:2.6rem;font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:14px;
+    background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .steps h3{font-size:1.1rem;letter-spacing:-.02em}
+  .steps p{margin-top:6px;color:var(--muted);font-size:.95rem}
+  .steps code{font-family:inherit;font-weight:700;color:var(--ink);background:#fff;border-radius:5px;padding:1px 6px}
+
+  /* ---------- 상담 ---------- */
+  .consult{background:var(--black);color:#fff}
+  .consult .sec-head p{color:#A9AFB9}
+  .services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2A2E36}
+  .services article{padding:28px 28px 32px 0;border-right:1px solid #2A2E36}
+  .services article + article{padding-left:28px}
+  .services article:last-child{border-right:0}
+  .services h3{font-size:1.25rem;letter-spacing:-.03em}
+  .services .when{margin-top:8px;color:#C9CDD4;font-size:.98rem}
+  .services ul{margin:16px 0 0 1.1em;color:#A9AFB9;font-size:.93rem}
+  .consult .cta-row{margin-top:48px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .consult .cta-row small{color:#A9AFB9;font-size:.9rem}
+
+  /* ---------- 약속 ---------- */
+  .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .promise div{border-left:3px solid var(--ink);padding-left:18px}
+  .promise h3{font-size:1.1rem;letter-spacing:-.02em}
+  .promise p{margin-top:6px;color:var(--muted);font-size:.95rem}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:760px}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:1.05rem;position:relative
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:1.6rem;font-weight:400;transition:transform .2s ease}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{padding:0 0 22px;color:#3A3F49}
+
+  /* ---------- 푸터 ---------- */
+  footer{background:var(--black);color:#9CA3AF;padding:56px 0 96px;font-size:.88rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+  footer .links{display:flex;gap:18px}
+  footer .links a{color:#fff;text-decoration:none;opacity:.85}
+  footer .links a:hover{opacity:1;text-decoration:underline}
+  footer address{font-style:normal;line-height:1.8}
+
+  /* ---------- 모바일 고정 카톡 버튼 ---------- */
+  .float-kakao{
+    position:fixed;right:18px;bottom:18px;z-index:30;
+    box-shadow:0 10px 24px -8px rgba(0,0,0,.45);border-radius:999px;padding:14px 20px
   }
 
-  #intro h1 { font-size:2rem; margin-bottom:0.5rem; white-space:nowrap; }
-  #intro .rotating-text { font-size:clamp(1rem, 2.5vw, 1.4rem); opacity:0.85; margin-bottom:2rem; }
-  #intro #changing-word {
-    background: linear-gradient(to right, #ef4444, #f59e0b);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    font-weight:700;
-    text-shadow: 0 0 4px rgba(245,94,0,0.4), 0 0 10px rgba(255,80,0,0.2);
+  /* ---------- 반응형 ---------- */
+  @media (max-width:980px){
+    .library{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr);row-gap:28px}
+    .preview .wrap{grid-template-columns:1fr;gap:40px}
+    .preview .sec-head{position:static}
   }
-
-  .video-section { width:100%; height:100vh; overflow:hidden; }
-  .video-section video { width:100%; height:100%; object-fit:cover; }
-
-  #page2 { background:#fff; color:#222; line-height:1.6; min-height:90vh; }
-  #page2 h2 { font-size:1.8rem; margin-bottom:1rem; }
-  #page2 p { margin-bottom:1rem; }
-
-  #page3 h2 { font-size:1.5rem; margin-bottom:1rem; }
-
-  .review-container { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; }
-  .review-card { width:150px; height:150px; background:#111; border-radius:8px; overflow:hidden; }
-  .review-card img { width:100%; height:100%; object-fit:cover; }
-
-  .links-container { 
-    display:flex; justify-content:center; gap:0.5rem; margin-top:1rem; flex-wrap:wrap;
-    padding: 0 1rem; /* ✅ 좌우 여백 */
-    box-sizing: border-box;
-    margin-bottom: 3rem;
+  @media (max-width:760px){
+    .top nav a:not(.btn){display:none}
+    .hero .wrap{grid-template-columns:1fr;min-height:auto;padding-top:48px;padding-bottom:40px;gap:8px}
+    .stack{height:400px;order:-1}
+    .stack .doc{width:200px;font-size:12px}
+    .sec{padding:72px 0}
+    .services{grid-template-columns:1fr}
+    .services article,.services article + article{padding:24px 0;border-right:0;border-bottom:1px solid #2A2E36}
+    .promise{grid-template-columns:1fr;gap:22px}
+    .sheet{padding:36px 22px}
+    .sheet ol > li{padding-left:46px}
   }
-  .link-item { text-decoration:none; color:#fff; border:1px solid #fff; padding:0.5rem 1rem; border-radius:4px; }
-  .link-item:hover { background:rgba(255,255,255,0.1); }
-
-  @media(max-width:768px){
-    section { 
-      max-width:100%; 
-      padding:1rem; /* ✅ 모바일에서 패딩 */
-    }
-    #intro h1 { font-size:1.4rem; }
-    #intro .rotating-text { font-size:0.95rem; }
-    #page2 h2 { font-size:1.4rem; }
-    .review-card { width:45%; height:150px; }
-    .link-item { font-size:0.9rem; }
+  @media (max-width:480px){
+    .library{grid-template-columns:1fr 1fr;gap:18px}
+    .item ul{display:none}
+    .steps{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
 
-  <section id="intro">
-    <h1>진짜 마케팅, 결과로 증명 합니다</h1>
-    <h2 class="rotating-text">진짜 <span id="changing-word">광고</span> 상위 노출 최적화를 완성합니다.</h2>
-    <div class="video-section">
-      <video autoplay muted loop playsinline preload="auto">
-        <source src="VMCODE1.mp4" type="video/mp4" />
-      </video>
-    </div>
-  </section>
-
-  <section id="page2">
-    <h2>About Our Company<br/>우리는 이렇게 일합니다</h2>
-    <p>우리는 VMcode, 광고 대행사로서 광고주님의 성공을
- 최우선으로 생각합니다.</p>
-    <p>컨텐츠 제작, AI 기술로 우리만의 방법을 활용하여 일반적인 광고 회사와 다른 진짜 상위 노출, 실제 매출을 
-올려 드립니다.</p>
-    <p>결과로 말합니다, 무료로 먼저 보여드리겠습니다.</p>
-    <p>수많은 성공 경험을 바탕으로, SNS 인플루언서, 
-네이버 1페이지 상위 노출까지 최적의 솔루션을 제공합니다.</p>
-    <p>자체 보유한 다수의 SNS 계정 상위 노출 실적과 직접 운영을 통해, 광고주님께 최상의 결과를 약속드립니다.</p>
-    <p>저희는 과장된 광고비를 요구하지 않습니다. 광고주님이 생각하신 예산으로 최고의 결과를 약속드립니다.</p>
-    <p>광고주님의 평생을 함께하는 진정한 파트너가 되겠습니다.</p>
-  </section>
-
-  <section id="page3">
-    <h2>고객 리뷰</h2>
-    <div class="review-container">
-      <div class="review-card"><img src="001.jpg" alt="Review 1"></div>
-      <div class="review-card"><img src="002.jpg" alt="Review 2"></div>
-      <div class="review-card"><img src="003.jpg" alt="Review 3"></div>
-      <div class="review-card"><img src="004.jpg" alt="Review 4"></div>
-      <div class="review-card"><img src="005.jpg" alt="Review 5"></div>
-      <div class="review-card"><img src="006.jpg" alt="Review 6"></div>
-    </div>
-  </section>
-
-  <div class="links-container">
-    <a href="http://www.tiktok.com/@vmcode3" target="_blank" class="link-item">Tiktok</a>
-    <a href="https://instagram.com/vmcode" target="_blank" class="link-item">인스타그램</a>
-    <a href="http://pf.kakao.com/_PxhTPn/chat" target="_blank" class="link-item">카카오톡</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">VM<b>code</b></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#library">무료 자료</a>
+      <a href="#how">받는 방법</a>
+      <a href="#consult">1:1 상담</a>
+      <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡 문의</a>
+    </nav>
   </div>
+</header>
 
-  <script>
-    const words = ["플레이스", "키워드", "SEO", "SNS"];
-    let index = 0;
-    const span = document.getElementById("changing-word");
+<main id="top">
+
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>마케팅,<br/>맡기기 전에<br/>먼저 알아두세요.</h1>
+        <p class="lead">현장에서 직접 써 본 방법만 PDF로 정리했습니다. 대표님 카톡으로 무료로 보내드려요. 읽어보고 혼자 하셔도 됩니다.</p>
+        <p class="now" aria-live="polite">이번 달 자료 <strong id="changing-word">블로그 자동화 가이드</strong></p>
+        <div class="actions">
+          <a class="btn btn-kakao" href="#library">
+            <svg class="kakao-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+            무료 자료 고르기
+          </a>
+          <a class="btn btn-ghost" href="#preview">자료 미리보기</a>
+        </div>
+      </div>
+
+      <div class="stack" aria-hidden="true">
+        <div class="doc">
+          <div class="d-top"><span>VMcode 무료 자료</span><span>PDF</span></div>
+          <div class="d-art">
+            <ol class="art-check">
+              <li class="done">플레이스 업종 카테고리</li>
+              <li class="done">대표 사진 10장</li>
+              <li>영업시간·휴무일</li>
+              <li>예약·주문 연결</li>
+            </ol>
+          </div>
+          <div class="d-title">플레이스 기본 세팅 체크리스트</div>
+          <div class="d-foot"><span>플레이스 운영자용</span><span>준비 중</span></div>
+        </div>
+        <div class="doc">
+          <div class="d-top"><span>VMcode 무료 자료</span><span>PDF</span></div>
+          <div class="d-art">
+            <div class="art-flow"><span>주제</span><em>›</em><span>초안</span><em>›</em><span class="on">발행</span></div>
+          </div>
+          <div class="d-title">블로그 자동화 시작 가이드</div>
+          <div class="d-foot"><span>1인 대표님용</span><span>무료</span></div>
+        </div>
+        <div class="doc">
+          <div class="d-top"><span>VMcode 무료 자료</span><span>PDF</span></div>
+          <div class="d-art">
+            <div class="art-search">
+              <div class="bar">강남 필라테스 <i></i></div>
+              <ul>
+                <li><mark>강남 필라테스</mark></li>
+                <li>강남역 필라테스 1:1</li>
+                <li>역삼동 운동</li>
+              </ul>
+            </div>
+          </div>
+          <div class="d-title">플레이스 대표키워드 설정법</div>
+          <div class="d-foot"><span>업종별 예시 포함</span><span>무료</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 자료실 -->
+  <section class="sec" id="library">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>필요한 자료를 골라 카톡으로 받아보세요</h2>
+        <p>버튼을 누르면 VMcode 카카오톡 채널이 열립니다. 자료 이름을 보내면 PDF를 바로 보내드려요.</p>
+      </div>
+
+      <div class="library">
+        <!--
+          새 자료 추가하는 법: 아래 <article class="item"> 하나를 통째로 복사해서 붙여넣고
+          제목·대상·내용·카톡 키워드만 바꾸면 됩니다.
+          아직 PDF가 없으면 class="item soon" 으로 두세요.
+        -->
+        <article class="item">
+          <div class="doc">
+            <div class="d-top"><span>VMcode 무료 자료</span><span>PDF</span></div>
+            <div class="d-art">
+              <div class="art-flow"><span>주제</span><em>›</em><span>초안</span><em>›</em><span class="on">발행</span></div>
+            </div>
+            <div class="d-title">블로그 자동화 시작 가이드</div>
+            <div class="d-foot"><span>1인 대표님용</span><span>무료</span></div>
+          </div>
+          <div class="meta">
+            <span class="badge open">받을 수 있음</span>
+            <h3>블로그 자동화 시작 가이드</h3>
+            <p class="for">글 쓸 시간이 없는 대표님</p>
+            <ul>
+              <li>AI로 초안 쓰는 순서</li>
+              <li>대표님이 꼭 직접 고칠 부분</li>
+              <li>한 달 발행 계획표</li>
+            </ul>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 받기</a>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="doc">
+            <div class="d-top"><span>VMcode 무료 자료</span><span>PDF</span></div>
+            <div class="d-art">
+              <div class="art-search">
+                <div class="bar">강남 필라테스 <i></i></div>
+                <ul>
+                  <li><mark>강남 필라테스</mark></li>
+                  <li>강남역 필라테스 1:1</li>
+                  <li>역삼동 운동</li>
+                </ul>
+              </div>
+            </div>
+            <div class="d-title">플레이스 대표키워드 설정법</div>
+            <div class="d-foot"><span>업종별 예시 포함</span><span>무료</span></div>
+          </div>
+          <div class="meta">
+            <span class="badge open">받을 수 있음</span>
+            <h3>플레이스 대표키워드 설정법</h3>
+            <p class="for">음식점·병원·학원·뷰티 등 플레이스를 쓰는 모든 업종</p>
+            <ul>
+              <li>고객이 실제로 치는 검색어 찾기</li>
+              <li>대표키워드 5개 고르는 기준</li>
+              <li>소개글·서비스명에 넣는 예시</li>
+            </ul>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 받기</a>
+          </div>
+        </article>
+
+        <article class="item soon">
+          <div class="doc">
+            <div class="d-top"><span>VMcode 무료 자료</span><span>PDF</span></div>
+            <div class="d-art">
+              <ol class="art-check">
+                <li class="done">플레이스 업종 카테고리</li>
+                <li class="done">대표 사진 10장</li>
+                <li>영업시간·휴무일</li>
+                <li>예약·주문 연결</li>
+              </ol>
+            </div>
+            <div class="d-title">플레이스 기본 세팅 체크리스트</div>
+            <div class="d-foot"><span>플레이스 운영자용</span><span>준비 중</span></div>
+          </div>
+          <div class="meta">
+            <span class="badge">준비 중</span>
+            <h3>플레이스 기본 세팅 체크리스트</h3>
+            <p class="for">새로 등록했거나 정보가 오래된 플레이스</p>
+            <ul>
+              <li>빠뜨리기 쉬운 항목 20개</li>
+              <li>사진 순서 정하는 법</li>
+            </ul>
+            <span class="btn" aria-disabled="true">곧 공개</span>
+          </div>
+        </article>
+
+        <article class="item soon">
+          <div class="doc">
+            <div class="d-top"><span>VMcode 무료 자료</span><span>PDF</span></div>
+            <div class="d-art">
+              <div class="art-reply">
+                <p>음식이 조금 늦게 나왔어요</p>
+                <p class="me">기다리게 해서 죄송합니다. 주말 점심엔…</p>
+              </div>
+            </div>
+            <div class="d-title">리뷰 답글 템플릿 모음</div>
+            <div class="d-foot"><span>모든 업종</span><span>준비 중</span></div>
+          </div>
+          <div class="meta">
+            <span class="badge">준비 중</span>
+            <h3>리뷰 답글 템플릿 모음</h3>
+            <p class="for">답글 쓰는 데 시간이 오래 걸리는 대표님</p>
+            <ul>
+              <li>칭찬·불만·사진 리뷰별 예시</li>
+              <li>피해야 할 표현</li>
+            </ul>
+            <span class="btn" aria-disabled="true">곧 공개</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 미리보기 -->
+  <section class="sec preview" id="preview">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>받기 전에 한 장 먼저 보세요</h2>
+        <p>「플레이스 대표키워드 설정법」의 첫 장입니다. 나머지 장에는 업종별 예시와 직접 채워 보는 표가 들어 있어요.</p>
+      </div>
+
+      <div class="sheet">
+        <div class="s-meta"><span>플레이스 대표키워드 설정법</span><span>1 / 12</span></div>
+        <h3>대표키워드는 "고객이 검색창에 치는 말"로 정합니다</h3>
+        <ol>
+          <li>
+            <h4>고객 입장에서 검색어를 적어 봅니다</h4>
+            <p>우리가 부르는 상호가 아니라 <mark>지역 + 업종·서비스</mark>, <mark>지역 + 상황</mark>으로 적습니다.</p>
+            <div class="ex"><span>망원동 칼국수</span><span>강남 필라테스</span><span>분당 세무사</span><span>판교 회식 장소</span></div>
+          </li>
+          <li>
+            <h4>검색량을 확인합니다</h4>
+            <p>네이버 검색광고의 키워드 도구에서 월간 검색수를 봅니다. 아무도 안 찾는 말은 빼세요.</p>
+          </li>
+          <li>
+            <h4>너무 큰 키워드는 내려놓습니다</h4>
+            <p>"서울 맛집", "강남 병원"처럼 경쟁이 큰 말보다 <mark>우리 업체를 정확히 설명하는 말</mark>이 고객을 데려옵니다.</p>
+            <div class="ex"><span class="no">강남 병원</span><span>강남역 도수치료</span></div>
+          </li>
+          <li>
+            <h4>다섯 개를 골라 플레이스에 넣습니다</h4>
+            <p>대표키워드 칸, 소개글, 메뉴·서비스명, 찾아오는 길에 같은 말을 자연스럽게 씁니다.</p>
+          </li>
+        </ol>
+        <div class="fade">
+          <p>5단계부터는 PDF에서 이어집니다.</p>
+          <a class="btn btn-ink" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">전체 PDF 카톡으로 받기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 받는 방법 -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>받는 방법은 간단합니다</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>자료 고르기</h3>
+          <p>위 자료실에서 필요한 자료의 "카톡으로 받기"를 누릅니다.</p>
+        </li>
+        <li>
+          <h3>채널 추가</h3>
+          <p>VMcode 카카오톡 채널을 추가합니다.</p>
+        </li>
+        <li>
+          <h3>자료 이름 보내기</h3>
+          <p>예: <code>대표키워드</code> 라고 보내면 PDF 링크가 바로 옵니다.</p>
+        </li>
+        <li>
+          <h3>궁금한 건 그대로 질문</h3>
+          <p>읽다가 막히는 부분은 같은 채팅방에 물어보세요.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 상담 -->
+  <section class="sec consult" id="consult">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>자료로 해결이 안 될 때는 직접 해드립니다</h2>
+        <p>혼자 해 보셨는데 시간이 부족하거나, 우리 업종에 맞게 바꾸기 어렵다면 1:1로 상담해 드립니다.</p>
+      </div>
+
+      <div class="services">
+        <article>
+          <h3>블로그 자동화 구축</h3>
+          <p class="when">글은 올려야 하는데 쓸 시간이 없을 때</p>
+          <ul>
+            <li>업종에 맞춘 글쓰기 세팅</li>
+            <li>발행 일정 관리</li>
+            <li>월간 결과 보고</li>
+          </ul>
+        </article>
+        <article>
+          <h3>플레이스 정리·관리</h3>
+          <p class="when">검색해도 우리 업체가 잘 안 보일 때</p>
+          <ul>
+            <li>대표키워드·소개글 재설정</li>
+            <li>사진·메뉴·서비스 정리</li>
+            <li>리뷰 답글 관리</li>
+          </ul>
+        </article>
+        <article>
+          <h3>SNS 계정 운영</h3>
+          <p class="when">인스타·틱톡을 시작은 했는데 멈춰 있을 때</p>
+          <ul>
+            <li>계정 방향 정리</li>
+            <li>게시물 기획과 제작</li>
+            <li>운영 대행</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">
+          <svg class="kakao-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+          1:1 상담 신청하기
+        </a>
+        <small>상담은 무료이고, 견적은 상황을 들은 뒤에 드립니다.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- 약속 -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>VMcode가 지키는 것</h2>
+      </div>
+      <div class="promise">
+        <div>
+          <h3>"상위노출 보장"이라고 말하지 않습니다</h3>
+          <p>검색 순위는 누구도 보장할 수 없습니다. 대신 무엇을 했고 어떻게 바뀌었는지 매달 보여드립니다.</p>
+        </div>
+        <div>
+          <h3>자료만 받으셔도 괜찮습니다</h3>
+          <p>자료를 받았다고 영업 전화를 드리지 않습니다. 필요할 때 먼저 연락 주세요.</p>
+        </div>
+        <div>
+          <h3>예산에 맞춰 제안합니다</h3>
+          <p>대표님이 생각한 예산 안에서 먼저 해야 할 일부터 정리해 드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>자료는 정말 무료인가요?</summary>
+          <p>네. 카카오톡 채널 추가만 하시면 됩니다. 결제 정보나 개인정보 입력은 필요 없습니다.</p>
+        </details>
+        <details>
+          <summary>자료를 받으면 연락이 오나요?</summary>
+          <p>아니요. 새 자료가 나오면 채널 소식으로만 알려 드립니다. 상담은 대표님이 먼저 요청하실 때만 진행합니다.</p>
+        </details>
+        <details>
+          <summary>새 자료는 얼마나 자주 나오나요?</summary>
+          <p>매달 새로 만들고 있습니다. 채널을 추가해 두시면 나오는 대로 알려 드립니다.</p>
+        </details>
+        <details>
+          <summary>우리 업종에 맞는 자료가 없어요.</summary>
+          <p>카톡으로 업종과 고민을 남겨 주세요. 요청이 많은 주제부터 자료로 만듭니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top" style="color:#fff">VM<b>code</b></a>
+      <!-- 사업자 정보를 채워 넣으세요 -->
+      <address style="margin-top:12px">
+        상호: VMcode · 대표: ○○○<br/>
+        사업자등록번호: ○○○-○○-○○○○○<br/>
+        업종: 전문기술서비스업 (광고대행업)
+      </address>
+    </div>
+    <div class="links">
+      <a href="http://www.tiktok.com/@vmcode3" target="_blank" rel="noopener">틱톡</a>
+      <a href="https://instagram.com/vmcode" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카카오톡</a>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-kakao float-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener" aria-label="카카오톡으로 문의하기">
+  <svg class="kakao-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+  카톡 문의
+</a>
+
+<script>
+  // 히어로의 "이번 달 자료" 문구가 돌아갑니다. 자료가 늘면 여기에 이름을 추가하세요.
+  const words = ["블로그 자동화 가이드", "플레이스 대표키워드 설정법"];
+  const span = document.getElementById("changing-word");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && words.length > 1) {
+    let i = 0;
     setInterval(() => {
       span.style.opacity = 0;
       setTimeout(() => {
-        index = (index + 1) % words.length;
-        span.textContent = words[index];
+        i = (i + 1) % words.length;
+        span.textContent = words[i];
         span.style.opacity = 1;
       }, 250);
-    }, 2000);
-  </script>
-
+    }, 2800);
+  }
+</script>
 </body>
 </html>
