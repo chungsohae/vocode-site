@@ -72,11 +72,14 @@ async function fetchKeywords(keyword, env, fetchImpl) {
 
 function buildAnswer(keyword, hint, list) {
   const main = list.find((k) => String(k.relKeyword).replace(/\s/g, "") === hint);
-  const related = list
+  // 입력한 단어(예: "필라테스", "강남")가 들어간 연관 키워드를 먼저 보여줍니다.
+  const tokens = keyword.split(" ").filter((t) => t.length >= 2);
+  const ranked = list
     .filter((k) => k !== main)
     .map((k) => ({ ...k, total: toCount(k.monthlyPcQcCnt) + toCount(k.monthlyMobileQcCnt) }))
-    .sort((a, b) => b.total - a.total)
-    .slice(0, 5);
+    .sort((a, b) => b.total - a.total);
+  const close = ranked.filter((k) => tokens.some((t) => String(k.relKeyword).includes(t)));
+  const related = [...close, ...ranked.filter((k) => !close.includes(k))].slice(0, 5);
 
   const lines = [];
   if (main) {
