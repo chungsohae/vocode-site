@@ -59,7 +59,10 @@ async function fetchKeywords(keyword, env, fetchImpl) {
         "X-Signature": sign(ts, "GET", uri, env.NAVER_AD_SECRET_KEY),
       },
     });
-    if (!res.ok) throw new Error(`naver ${res.status}`);
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      throw new Error(`naver ${res.status} ${detail.slice(0, 300)}`);
+    }
     const data = await res.json();
     return { hint, list: Array.isArray(data.keywordList) ? data.keywordList : [] };
   } finally {
