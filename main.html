@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VMcode 셀프마케팅 강의실 | 네이버 플레이스 무료 10강</title>
-<meta name="description" content="대행사가 매달 돈 받고 하는 네이버 플레이스 관리, 실제 화면 순서 그대로 PDF로 풀었어요 무료 10강부터 보세요" />
-<meta property="og:title" content="대행사 부르기 전에 이 10개만 먼저 하세요" />
+<title>VMcode 셀프마케팅 강의실 | 대행사가 절대 안 알려주는 플레이스 비밀</title>
+<meta name="description" content="대행사가 매달 수십만원 받고 하는 네이버 플레이스 관리, 실제 화면 그대로 다 까드려요 무료 전자책부터 보세요" />
+<meta property="og:title" content="대행사가 절대 안 알려주는 플레이스 비밀" />
 <meta property="og:description" content="AI 시대, 대행사보다 똑똑하게 직접 하는 셀프마케팅 VMcode 강의실" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -315,6 +315,56 @@
   .sheet .shot img{width:100%}
   @media (max-width:980px){.ladder{grid-template-columns:1fr}.lessons{grid-template-columns:1fr}}
   @media (max-width:480px){.lessons a{padding:18px}.lessons .go{display:none}}
+
+  /* ---------- 점 없는 목록, 설명형 상품 칸 ---------- */
+  .services ul,.item ul,.tier ul{list-style:none;margin-left:0}
+  .services ul li{padding:6px 0;border-bottom:1px solid #2A2E36}
+  .services ul li:last-child{border-bottom:0}
+  .tier .pitch{margin-top:16px;font-size:1rem;line-height:1.75;color:#2A2E36}
+  .tier .pitch + .pitch{margin-top:12px}
+  .tier .extra{margin:16px 0 24px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.7;color:var(--muted)}
+  .tier.dark .pitch{color:#E5E7EB}
+  .tier.dark .extra{color:#A9AFB9;border-top-color:#2A2E36}
+  /* ---------- 모바일 가독성 ---------- */
+  @media (max-width:760px){
+    body{font-size:16.5px;line-height:1.75}
+    .wrap{padding:0 20px}
+    .top .wrap{height:56px}
+    .hero .wrap{padding-top:40px;padding-bottom:48px;gap:28px}
+    .hero h1{font-size:2.3rem;line-height:1.24;letter-spacing:-.04em}
+    .hero .lead{margin-top:20px;font-size:1.06rem;line-height:1.8}
+    .now{margin-top:22px;font-size:.95rem}
+    .hero .actions{margin-top:26px;flex-direction:column}
+    .hero .actions .btn{width:100%;justify-content:center;padding:17px 20px;font-size:1.05rem}
+    .stack{display:none}
+    .tier .pitch br,.tier .extra br{display:none}
+    .tier .extra br{display:block;content:"";margin-top:6px}
+    .sec{padding:64px 0}
+    .sec-head{margin-bottom:28px}
+    .sec-head h2{font-size:1.5rem;line-height:1.42;letter-spacing:-.035em}
+    .sec-head p{margin-top:12px;font-size:1rem;line-height:1.75}
+    .lessons{gap:10px}
+    .lessons a{padding:20px 18px;gap:14px;border-radius:14px}
+    .lessons .no{font-size:1.25rem;width:1.8em;padding-top:2px}
+    .lessons h3{font-size:1.04rem;line-height:1.55;letter-spacing:-.02em}
+    .lessons p{margin-top:6px;font-size:.92rem;line-height:1.6}
+    .free-cta{flex-direction:column;align-items:stretch;text-align:center}
+    .free-cta .btn{justify-content:center;padding:16px}
+    .sheet{padding:30px 20px}
+    .sheet h3{font-size:1.25rem;line-height:1.5}
+    .ladder{gap:16px}
+    .tier{padding:28px 22px;border-radius:16px}
+    .tier h3{font-size:1.25rem;line-height:1.45}
+    .tier .price{font-size:1.85rem}
+    .tier .btn{width:100%;padding:16px}
+    .steps li{padding-right:0}
+    .steps p,.promise p{line-height:1.75}
+    .services h3{font-size:1.15rem}
+    .faq summary{font-size:1rem;line-height:1.55;padding:18px 36px 18px 0}
+    .faq details p{line-height:1.75}
+    .consult .cta-row .btn{width:100%;justify-content:center}
+    .float-kakao{right:14px;bottom:14px;padding:13px 18px}
+  }
 </style>
 </head>
 <body>
@@ -323,7 +373,7 @@
   <div class="wrap">
     <a class="logo" href="#top">VM<b>code</b></a>
     <nav aria-label="주요 메뉴">
-      <a href="#free">무료 10강</a>
+      <a href="#free">무료 전자책</a>
       <a href="#ebook">전자책</a>
       <a href="#agency">대행</a>
       <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡 문의</a>
@@ -338,7 +388,7 @@
     <div class="wrap">
       <div>
         <h1>대행사가<br/>절대 안 알려주는<br/>플레이스 비밀</h1>
-        <p class="lead">같은 동네 같은 메뉴인데 왜 저 가게만 손님이 몰릴까요 대행사가 매달 수십만원 받고 하는 일, 실제 화면 그대로 다 까드려요 AI 하나 켜두면 사장님 혼자 하루 20분이에요</p>
+        <p class="lead">같은 동네 같은 메뉴인데<br/>왜 저 가게만 손님이 몰릴까요<br/><br/>대행사가 매달 수십만원 받고 하는 일<br/>실제 화면 그대로 다 까드려요</p>
         <p class="now" aria-live="polite">지금 무료 공개 <strong id="changing-word">대표키워드 5칸</strong></p>
         <div class="actions">
           <a class="btn btn-kakao" href="guides/vmcode-place-10.pdf" target="_blank" rel="noopener">
@@ -394,7 +444,7 @@
   <section class="sec" id="free">
     <div class="wrap">
       <div class="sec-head">
-        <h2>상위 가게들이 조용히 하고 있는 10가지, 무료로 다 풀어요</h2>
+        <h2>상위 가게들이 조용히 하는 9가지<br/>무료로 다 풀어요</h2>
         <p>제목 누르면 바로 열려요 가입도 연락처도 필요 없어요</p>
       </div>
       <!-- 강 추가하는 법: li 하나 복사, 번호와 제목, page 번호만 바꾸기 -->
@@ -405,10 +455,9 @@
         <li><a href="guides/vmcode-place-10.pdf#page=6" target="_blank" rel="noopener"><span class="no">04</span><div><h3>소개글 첫 줄 안녕하세요, 그 한 줄이 손님을 놓쳐요</h3><p>AI에 붙여넣으면 끝나는 소개글 명령</p></div><span class="go">보기</span></a></li>
         <li><a href="guides/vmcode-place-10.pdf#page=7" target="_blank" rel="noopener"><span class="no">05</span><div><h3>메뉴판 사진만 올린 가게, 네이버 눈엔 메뉴가 0개예요</h3><p>글자 메뉴, 가격, 대표 표시</p></div><span class="go">보기</span></a></li>
         <li><a href="guides/vmcode-place-10.pdf#page=8" target="_blank" rel="noopener"><span class="no">06</span><div><h3>답글 없는 리뷰 100개, 손님 눈엔 주인 없는 가게예요</h3><p>1분이면 끝나는 3줄 공식</p></div><span class="go">보기</span></a></li>
-        <li><a href="guides/vmcode-place-10.pdf#page=9" target="_blank" rel="noopener"><span class="no">07</span><div><h3>리뷰 사다 걸리면 쌓은 리뷰까지 같이 날아가요</h3><p>돈 안 쓰고 늘리는 방법 3개</p></div><span class="go">보기</span></a></li>
-        <li><a href="guides/vmcode-place-10.pdf#page=10" target="_blank" rel="noopener"><span class="no">08</span><div><h3>한 번 온 손님 그냥 보내면 다시는 못 찾아요</h3><p>눌리는 쿠폰과 안 눌리는 쿠폰</p></div><span class="go">보기</span></a></li>
-        <li><a href="guides/vmcode-place-10.pdf#page=11" target="_blank" rel="noopener"><span class="no">09</span><div><h3>소식 탭이 비어 있으면 손님은 망한 가게인지 의심해요</h3><p>AI로 4주치 한 번에 쓰는 법</p></div><span class="go">보기</span></a></li>
-        <li><a href="guides/vmcode-place-10.pdf#page=12" target="_blank" rel="noopener"><span class="no">10</span><div><h3>월 몇만원 플레이스 트래픽, 대행사가 말 안 해주는 진짜 결과</h3><p>견적서에서 꼭 찾아야 할 단어</p></div><span class="go">보기</span></a></li>
+        <li><a href="guides/vmcode-place-10.pdf#page=9" target="_blank" rel="noopener"><span class="no">07</span><div><h3>한 번 온 손님 그냥 보내면 다시는 못 찾아요</h3><p>눌리는 쿠폰과 안 눌리는 쿠폰</p></div><span class="go">보기</span></a></li>
+        <li><a href="guides/vmcode-place-10.pdf#page=10" target="_blank" rel="noopener"><span class="no">08</span><div><h3>소식 탭이 비어 있으면 손님은 망한 가게인지 의심해요</h3><p>AI로 4주치 한 번에 쓰는 법</p></div><span class="go">보기</span></a></li>
+        <li><a href="guides/vmcode-place-10.pdf#page=11" target="_blank" rel="noopener"><span class="no">09</span><div><h3>월 몇만원 플레이스 트래픽, 대행사가 말 안 해주는 진짜 결과</h3><p>견적서에서 꼭 찾아야 할 단어</p></div><span class="go">보기</span></a></li>
       </ol>
       <div class="free-cta">
         <a class="btn btn-ink" href="guides/vmcode-place-10.pdf" target="_blank" rel="noopener">무료 전자책 전체 바로 보기</a>
@@ -421,7 +470,7 @@
   <section class="sec preview" id="preview">
     <div class="wrap">
       <div class="sec-head">
-        <h2>말로 때우지 않아요, 누를 곳에 빨간 번호까지 찍어드려요</h2>
+        <h2>말로 때우지 않아요<br/>누를 곳에 빨간 번호까지</h2>
         <p>모든 강은 스마트플레이스 화면 그대로 누를 곳에 빨간 번호를 달았어요 옆에 켜두고 따라 하기만 하면 돼요</p>
       </div>
       <div class="sheet">
@@ -429,7 +478,7 @@
         <h3>손님이 옆집으로 가는 이유 1위, 대표키워드 5칸이 비어 있어요</h3>
         <div class="shot"><img src="guides/preview-01.png" alt="01강 화면, 스마트플레이스 업체정보의 대표키워드 칸에 빨간 표시" loading="lazy" /></div>
         <div class="fade">
-          <p>02부터 10까지 PDF에서 이어져요</p>
+          <p>02부터 09까지 PDF에서 이어져요</p>
           <a class="btn btn-ink" href="guides/vmcode-place-10.pdf" target="_blank" rel="noopener">무료 전자책 바로 보기</a>
         </div>
       </div>
@@ -440,7 +489,7 @@
   <section class="sec" id="ebook">
     <div class="wrap">
       <div class="sec-head">
-        <h2>대행사에 매달 내던 돈, 여기서 끊으세요</h2>
+        <h2>대행사에 매달 내던 돈<br/>여기서 끊으세요</h2>
         <p>AI 시대에 마케팅을 통째로 맡기면 손해예요 대행사가 쓰는 방법 그대로 가져가세요</p>
       </div>
       <div class="ladder">
@@ -450,16 +499,7 @@
           <h3>마케팅 몰라도 됩니다, 따라 누르기만 하면 끝나는 플레이스</h3>
           <p class="price">4,900<small>원</small></p>
           <p class="who">오늘 안에 플레이스 세팅 끝내고 싶은 사장님</p>
-          <ul>
-            <li>세팅 30항목 체크리스트, 우리 가게 점수 매기기</li>
-            <li>대표키워드 찾기, 검색량 보는 화면 순서</li>
-            <li>업종별 소개글 템플릿 6개</li>
-            <li>상황별 리뷰 답글 12개, 악성 리뷰 대응</li>
-            <li>통계에서 봐야 할 숫자 4개</li>
-            <li>플레이스 광고 하루 5천원으로 켜기</li>
-            <li>바로 쓰는 AI 명령 문장 12개</li>
-            <li>같은 가격 곧 공개: 파워링크 세팅, 당근 광고 30분 세팅, 하루 5분 블로그 AI</li>
-          </ul>
+          <p class="pitch">대행사 보고서에 들어가는 플레이스 세팅을<br/>누를 곳마다 빨간 번호 찍어서 순서대로 담았어요</p><p class="pitch">우리 가게 점수 매기기부터 광고 켜기까지<br/>오늘 저녁 한 시간이면 끝나요</p><p class="extra">업종별 소개글 6개와 복붙 AI 명령 12개도 같이 드려요<br/>같은 가격 곧 공개 파워링크 세팅, 당근 광고 30분 세팅, 하루 5분 블로그 AI</p>
           <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 구매하기</a>
         </article>
         <article class="tier">
@@ -467,14 +507,7 @@
           <h3>월 100만원 대행사가 하는 일, 사장님 혼자 하루 20분</h3>
           <p class="price">50,000<small>원</small></p>
           <p class="who">대행사 견적서 받아놓고 이게 맞나 싶은 사장님</p>
-          <ul>
-            <li>대행사가 매달 하는 일 목록과 작업 순서</li>
-            <li>체험단 모집 문구, 선정, 정산까지</li>
-            <li>블로그 기자단과 체험단 차이, 단가 읽는 법</li>
-            <li>트래픽 상품이 돌아가는 방식과 위험</li>
-            <li>검색광고 운영표, 월 보고서 양식</li>
-            <li>대행사 견적서에서 거를 항목</li>
-          </ul>
+          <p class="pitch">대행사가 한 달 내내 한다는 일<br/>실제로 재보면 하루 20분이에요</p><p class="pitch">체험단 모집부터 정산, 광고 운영표, 월 보고서 양식까지<br/>대행사가 쓰는 걸 그대로 드려요</p><p class="extra">견적서에서 걸러야 할 항목까지 정리했어요</p>
           <a class="btn btn-ink" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 구매하기</a>
         </article>
         <article class="tier dark">
@@ -483,14 +516,7 @@
           <h3>대행사 졸업, 내 가게 마케팅 1년 치를 3시간에 끝내는 법</h3>
           <p class="price">300,000<small>원</small></p>
           <p class="who">대행사 끊고 1년 치 마케팅을 혼자 끝내고 싶은 사장님</p>
-          <ul>
-            <li>4,900원 전자책 전부, 나오는 대로 계속</li>
-            <li>5만원 실무 매뉴얼 포함</li>
-            <li>1:1 플레이스 점검 1회, 직접 봐드려요</li>
-            <li>내 가게 전용 AI 비서 명령 세트</li>
-            <li>30일 실행표, 매일 할 일 하나씩</li>
-            <li>사장님 카톡방</li>
-          </ul>
+          <p class="pitch">이 칸 하나면 대행사 없이<br/>1년 치 마케팅 순서가 다 잡혀요</p><p class="pitch">전자책 전부에 1:1 플레이스 점검, 내 가게 전용 AI 명령, 30일 실행표까지 묶었어요</p><p class="extra">막히는 건 사장님 카톡방에서 바로 물어보세요<br/>1기는 직접 봐드릴 수 있는 20명만 받아요</p>
           <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 1기 사전 신청</a>
         </article>
       </div>
@@ -604,7 +630,7 @@
       </div>
       <div class="faq">
         <details>
-          <summary>무료 10강은 정말 무료예요</summary>
+          <summary>무료 전자책은 정말 무료예요</summary>
           <p>네, 가입이나 연락처 입력 없이 바로 열려요</p>
         </details>
         <details>
@@ -657,7 +683,7 @@
 
 <script>
   // 히어로의 지금 무료 공개 문구가 돌아가요 강이 늘면 여기에 이름 추가
-  const words = ["대표키워드 5칸", "첫 사진 3장", "리뷰 답글 3줄 공식", "눌리는 쿠폰", "트래픽의 실체"];
+  const words = ["대표키워드 5칸", "첫 사진 3장", "소개글 첫 줄", "눌리는 쿠폰", "트래픽의 실체"];
   const span = document.getElementById("changing-word");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduce && words.length > 1) {
