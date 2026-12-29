@@ -63,11 +63,10 @@ h1,h2{font-weight:600;letter-spacing:-.055em;line-height:1.08}
 
 /* 첫 화면 */
 .hero{position:relative;height:100svh;min-height:600px;background:var(--black);color:#fff;overflow:hidden}
-.hero .pic,.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero .pic{object-fit:cover;object-position:72% 50%}
-.hero canvas{opacity:0;transition:opacity .4s}
-.hero.live canvas{opacity:1}
-.hero.live .pic{visibility:hidden}
+.film{position:absolute;inset:0;will-change:transform}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.film video{opacity:0;transition:opacity .8s}
+.film video.on{opacity:1}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(rgba(5,4,4,0),rgba(5,4,4,.5) 45%,rgba(5,4,4,.96));pointer-events:none}
 .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:170px;z-index:1;background:linear-gradient(rgba(5,4,4,.8),rgba(5,4,4,0));pointer-events:none}
 .hero .copy{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(28px,5.5vh,64px);
@@ -130,11 +129,23 @@ h1,h2{font-weight:600;letter-spacing:-.055em;line-height:1.08}
 .offer article+article{padding-left:clamp(20px,3vw,48px);border-left:1px solid rgba(255,255,255,.22)}
 .offer h3{font-size:clamp(1.7rem,3.3vw,3.2rem);font-weight:600;letter-spacing:-.05em;line-height:1.15}
 .offer p{margin-top:clamp(18px,9vh,110px);color:rgba(255,255,255,.72);max-width:23em}
-.proven{margin-top:clamp(110px,20vh,230px)}
-.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.3vw,20px);margin-top:clamp(40px,7vh,80px);align-items:start}
-.wall>div{display:grid;gap:clamp(12px,1.3vw,20px)}
-.wall>div:nth-child(even){margin-top:clamp(28px,5vw,76px)}
-.wall img{width:100%;height:auto;display:block}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,26px);margin-top:clamp(80px,14vh,170px)}
+.proof article{position:relative;overflow:hidden}
+.proof img{width:100%;height:auto;display:block}
+.proof .plate{position:absolute;inset:23% 15% 22%;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;container-type:size}
+.proof h2{font-size:15.5cqw;font-weight:700;line-height:1.16}
+.proof h2 b{color:var(--crimson);font-weight:700}
+.proof p{margin-top:5cqh;font-size:max(4cqw,.94rem);line-height:1.5;color:rgba(255,255,255,.72)}
+.proof .mark{margin-top:7cqh;font-size:max(4cqw,1rem)}
+
+/* 인트로 */
+.intro{position:fixed;inset:0;z-index:90;background:#0d0e23;display:grid;place-items:center;transition:opacity .8s,background-color .8s}
+.intro[hidden]{display:none}
+.introing .intro[hidden]{display:grid}
+.introing body{overflow:hidden}
+.intro video{width:min(100vw,100svh);height:min(100vw,100svh);object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 86%,transparent);mask:radial-gradient(closest-side,#000 86%,transparent)}
+.intro.out{opacity:0;background:var(--black)}
+.intro button{position:absolute;right:var(--pad);bottom:clamp(24px,5vh,48px);padding:14px 0;color:rgba(255,255,255,.75);font-weight:500}
 
 /* 마지막 선택 */
 .pick{background:var(--paper);color:var(--ink);padding:clamp(110px,19vh,220px) var(--pad)}
@@ -182,10 +193,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .offer article{padding-right:0}
   .offer article+article{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.22)}
   .offer p{margin-top:16px}
-  .wall{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
-  .wall::-webkit-scrollbar{display:none}
-  .wall>div{flex:none;width:82vw;scroll-snap-align:start;gap:12px}
-  .wall>div:nth-child(even){margin-top:0}
+  .proof{grid-template-columns:1fr;gap:16px;margin-inline:calc(var(--pad)*-1)}
   .ways{grid-template-columns:1fr}
   .ways article{padding:30px 0 40px}
   .ways article+article{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
