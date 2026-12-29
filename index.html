@@ -31,7 +31,7 @@
 <main id="main">
 
   <section class="hero" data-zone="hero">
-    <div class="film"><img src="assets/marble.jpg" alt="" fetchpriority="high" /><video muted loop playsinline preload="none" data-src="assets/marble.mp4" aria-hidden="true"></video></div>
+    <div class="plane"><div class="film"><img src="assets/marble.jpg" alt="" fetchpriority="high" /><video muted loop playsinline preload="none" data-src="assets/marble.mp4" aria-hidden="true"></video><canvas aria-hidden="true"></canvas></div>
     <div class="copy">
       <div>
         <h1 class="xl rise" data-in><span><span>마케팅</span></span><span><span>이제 AI로</span></span><span><span>직접 하세요</span></span></h1>
@@ -41,6 +41,7 @@
         <a class="btn" href="#self">직접 하기<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
         <a class="btn line" href="#trust">맡기기<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
       </div>
+    </div>
     </div>
   </section>
 
@@ -53,41 +54,42 @@
       <h2 class="lg rise" data-in><span><span>입력하면</span></span><span><span>바로 나옵니다</span></span></h2>
       <a class="go" href="books.html">방법은 전자책에 있습니다<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
     </div>
-    <div class="job open">
-      <button type="button" aria-expanded="true" aria-controls="job0"><span>리뷰 답글</span><span>하루 5분</span></button>
-      <div class="body" id="job0"><div><div class="pair">
-        <div class="put"><b>받은 리뷰를 그대로 붙여넣습니다</b><p>국물이 진하고 좋았는데 주말이라 조금 기다렸어요</p></div>
-        <div class="get"><b>AI가 쓴 초안</b><p>주말에 기다려 주셔서 감사합니다<br/>진한 국물은 매일 아침 새로 끓이고 있어요<br/>평일 두 시쯤 오시면 바로 앉으실 수 있으니 다음엔 편하게 들러 주세요</p></div>
-      </div></div></div>
-    </div>
-    <div class="job">
-      <button type="button" aria-expanded="false" aria-controls="job1"><span>블로그 글</span><span>한 편 15분</span></button>
-      <div class="body" id="job1"><div><div class="pair">
-        <div class="put"><b>사진 몇 장과 메모 세 줄을 줍니다</b><p>비 오는 날, 바지락칼국수, 면은 매일 아침 반죽</p></div>
-        <div class="get"><b>AI가 쓴 초안</b><p>비 오는 날이면 유독 바지락칼국수를 찾는 분이 많습니다<br/>저희는 매일 아침 그날 쓸 만큼만 반죽합니다<br/>오늘은 면을 써는 순서부터 보여드리겠습니다</p></div>
-      </div></div></div>
-    </div>
-    <div class="job">
-      <button type="button" aria-expanded="false" aria-controls="job2"><span>소식 글</span><span>주 10분</span></button>
-      <div class="body" id="job2"><div><div class="pair">
-        <div class="put"><b>이번 달 알릴 일을 적습니다</b><p>새 메뉴 들깨칼국수, 둘째 주 월요일 휴무</p></div>
-        <div class="get"><b>AI가 쓴 초안</b><p>들깨칼국수를 새로 시작합니다<br/>둘째 주 월요일은 하루 쉬어 갑니다<br/>네 주 치 소식을 한 번에 써두고, 사진만 그 주에 바꿔 올립니다</p></div>
-      </div></div></div>
-    </div>
-    <div class="job">
-      <button type="button" aria-expanded="false" aria-controls="job3"><span>광고 확인</span><span>주 10분</span></button>
-      <div class="body" id="job3"><div><div class="pair">
-        <div class="put"><b>숫자 세 개만 봅니다</b><p>전화, 길찾기, 예약</p></div>
-        <div class="get"><b>이렇게 판단합니다</b><p>클릭이 많아도 이 셋이 그대로면 문구부터 고칩니다<br/>셋 중 하나라도 늘었다면 그 광고에 예산을 더합니다</p></div>
-      </div></div></div>
+    <div class="desk">
+      <div class="tabs" role="tablist" aria-label="직접 하는 일">
+        <button type="button" role="tab" id="tab0" aria-controls="job0" aria-selected="true"><span>리뷰 답글</span><span>하루 5분</span></button>
+        <button type="button" role="tab" id="tab1" aria-controls="job1" aria-selected="false" tabindex=-1><span>블로그 글</span><span>한 편 15분</span></button>
+        <button type="button" role="tab" id="tab2" aria-controls="job2" aria-selected="false" tabindex=-1><span>소식 글</span><span>주 10분</span></button>
+        <button type="button" role="tab" id="tab3" aria-controls="job3" aria-selected="false" tabindex=-1><span>광고 확인</span><span>주 10분</span></button>
+      </div>
+      <div class="board">
+        <div class="job open" role="tabpanel" id="job0" aria-labelledby="tab0">
+          <div class="put"><b>받은 리뷰를 그대로 붙여넣습니다</b><p>국물이 진하고 좋았는데 주말이라 조금 기다렸어요</p></div>
+          <div class="get"><b>AI가 쓴 초안</b><p>주말에 기다려 주셔서 감사합니다<br/>진한 국물은 매일 아침 새로 끓이고 있어요<br/>평일 두 시쯤 오시면 바로 앉으실 수 있으니 다음엔 편하게 들러 주세요</p></div>
+        </div>
+        <div class="job" role="tabpanel" id="job1" aria-labelledby="tab1">
+          <div class="put"><b>사진 몇 장과 메모 세 줄을 줍니다</b><p>비 오는 날, 바지락칼국수, 면은 매일 아침 반죽</p></div>
+          <div class="get"><b>AI가 쓴 초안</b><p>비 오는 날이면 유독 바지락칼국수를 찾는 분이 많습니다<br/>저희는 매일 아침 그날 쓸 만큼만 반죽합니다<br/>오늘은 면을 써는 순서부터 보여드리겠습니다</p></div>
+        </div>
+        <div class="job" role="tabpanel" id="job2" aria-labelledby="tab2">
+          <div class="put"><b>이번 달 알릴 일을 적습니다</b><p>새 메뉴 들깨칼국수, 둘째 주 월요일 휴무</p></div>
+          <div class="get"><b>AI가 쓴 초안</b><p>들깨칼국수를 새로 시작합니다<br/>둘째 주 월요일은 하루 쉬어 갑니다<br/>네 주 치 소식을 한 번에 써두고, 사진만 그 주에 바꿔 올립니다</p></div>
+        </div>
+        <div class="job" role="tabpanel" id="job3" aria-labelledby="tab3">
+          <div class="put"><b>숫자 세 개만 봅니다</b><p>전화, 길찾기, 예약</p></div>
+          <div class="get"><b>이렇게 판단합니다</b><p>클릭이 많아도 이 셋이 그대로면 문구부터 고칩니다<br/>셋 중 하나라도 늘었다면 그 광고에 예산을 더합니다</p></div>
+        </div>
+        <span class="ok" aria-hidden="true"><i>확인</i></span>
+        <span class="cur me" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2 1.5 17.5 9l-6.7 2.1L8 17.8z"/></svg><em>사장님</em></span>
+        <span class="cur ai" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2 1.5 17.5 9l-6.7 2.1L8 17.8z"/></svg><em>AI</em></span>
+      </div>
     </div>
   </section>
 
   <section class="turn" data-zone="paper">
     <div class="stage">
-      <div class="words"><h2 class="xl a">그래도<br/>어려우시면</h2></div>
-      <div class="bars" aria-hidden="true"><i style="top:0.0%;background:#D3213F" data-at="0.120"></i><i style="top:12.5%;background:#E07A4A" data-at="0.172"></i><i style="top:25.0%;background:#EFE6DF" data-at="0.225"></i><i style="top:37.5%;background:#2F5D85" data-at="0.138"></i><i style="top:50.0%;background:#D3213F" data-at="0.190"></i><i style="top:62.5%;background:#E07A4A" data-at="0.242"></i><i style="top:75.0%;background:#D3213F" data-at="0.155"></i><i style="top:87.5%;background:#2F5D85" data-at="0.208"></i><i style="top:0.0%;background:#050404" data-at="0.340"></i><i style="top:12.5%;background:#050404" data-at="0.428"></i><i style="top:25.0%;background:#050404" data-at="0.375"></i><i style="top:37.5%;background:#050404" data-at="0.463"></i><i style="top:50.0%;background:#050404" data-at="0.410"></i><i style="top:62.5%;background:#050404" data-at="0.358"></i><i style="top:75.0%;background:#050404" data-at="0.445"></i><i style="top:87.5%;background:#050404" data-at="0.393"></i></div>
-      <div class="words end"><h2 class="xl b">저희가<br/>맡겠습니다</h2></div>
+      <h2 class="xl a"><span>그래도</span> <span>어려우시면</span></h2>
+      <div class="slit" aria-hidden="true"><i style="background:#3D4550"></i><i style="background:#E7E1D1"></i><i style="background:#E07A4A"></i><i style="background:#D3213F"></i><i style="background:#050404"></i></div>
+      <h2 class="xl b">저희가<br/>맡겠습니다</h2>
     </div>
   </section>
 
@@ -122,11 +124,11 @@
     </div>
   </section>
 
-  <section class="pick" data-zone="paper">
+  <section class="pick" id="start" data-zone="paper">
     <h2 class="lg rise" data-in><span><span>편하신 쪽으로</span></span><span><span>시작하세요</span></span></h2>
     <div class="ways">
-      <article><h3>직접 해보실 사장님</h3><p>무료 전자책 3권부터 보세요<br/>오늘 저녁에 하나씩 따라 하시면 됩니다</p><a class="btn edge" href="books.html">전자책 보기</a></article>
-      <article><h3>맡기실 사장님</h3><p>카톡으로 가게 이름을 보내주세요<br/>가게를 살펴보고 필요한 것부터 말씀드립니다</p><a class="btn dark" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 상담하기</a></article>
+      <article><h3>직접 해보실<br/>사장님</h3><div><p>무료 전자책 3권부터 보세요<br/>오늘 저녁에 하나씩 따라 하시면 됩니다</p><a class="btn dark" href="books.html">전자책 보기<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></div></article>
+      <article><h3>맡기실<br/>사장님</h3><div><p>카톡으로 가게 이름을 보내주세요<br/>가게를 살펴보고 필요한 것부터 말씀드립니다</p><a class="btn" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 상담하기<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></div></article>
     </div>
   </section>
 
@@ -147,6 +149,7 @@
     <a href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카카오톡</a>
   </nav>
 </footer>
+<script src="assets/liquid.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
