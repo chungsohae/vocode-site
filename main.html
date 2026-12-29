@@ -149,100 +149,6 @@
   .art-reply p{background:var(--paper);border-radius:10px 10px 10px 2px;padding:.6em .8em;max-width:85%}
   .art-reply p.me{align-self:flex-end;background:var(--ink);color:#fff;border-radius:10px 10px 2px 10px}
 
-  /* ---------- 공통 섹션 ---------- */
-  .sec{padding:104px 0;scroll-margin-top:60px}
-  .sec-head{max-width:640px;margin-bottom:48px}
-  .sec-head h2{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.22;letter-spacing:-.04em;font-weight:800}
-  .sec-head p{margin-top:14px;color:var(--muted);font-size:1.05rem}
-
-  /* ---------- 자료실 ---------- */
-  .library{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-  .item{display:flex;flex-direction:column}
-  .item .doc{font-size:clamp(12px,1.25vw,15px)}
-  .item .doc{box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 28px -14px rgba(22,24,29,.35)}
-  .item .meta{margin-top:18px;flex:1;display:flex;flex-direction:column}
-  .item h3{font-size:1.08rem;letter-spacing:-.02em;line-height:1.35}
-  .item .for{margin-top:4px;font-size:.88rem;color:var(--muted)}
-  .item ul{margin:12px 0 16px 1.1em;font-size:.9rem;color:#3A3F49}
-  .item ul li{margin:2px 0}
-  .item .btn{margin-top:auto;justify-content:center;width:100%;padding:12px 16px;font-size:.95rem}
-  .item.soon .doc{filter:grayscale(1);opacity:.55}
-  .item.soon .btn{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line);cursor:default}
-  .badge{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:6px;background:#fff;color:var(--muted);margin-bottom:8px;align-self:flex-start}
-  .badge.open{background:var(--ink);color:#fff}
-
-  /* ---------- 미리보기 (형광펜 친 문서 한 장) ---------- */
-  .preview{background:#fff}
-  .preview .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
-  .preview .sec-head{position:sticky;top:100px;margin-bottom:0}
-  .sheet{
-    background:#fff;border:1px solid var(--line);border-radius:4px;
-    padding:48px 52px;box-shadow:0 30px 60px -30px rgba(22,24,29,.35);
-    position:relative;
-  }
-  .sheet::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--brand);border-radius:4px 4px 0 0}
-  .sheet .s-meta{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between}
-  .sheet h3{margin-top:18px;font-size:1.6rem;letter-spacing:-.035em;line-height:1.3}
-  .sheet ol{list-style:none;counter-reset:step;margin-top:28px}
-  .sheet ol > li{counter-increment:step;position:relative;padding:0 0 26px 52px}
-  .sheet ol > li::before{
-    content:counter(step);position:absolute;left:0;top:-2px;
-    width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;
-    font-weight:800;display:grid;place-items:center;font-size:.95rem
-  }
-  .sheet ol > li h4{font-size:1.08rem;letter-spacing:-.02em}
-  .sheet ol > li p{margin-top:4px;color:#3A3F49;font-size:.97rem}
-  .sheet mark{background:linear-gradient(transparent 55%,var(--marker) 55%);color:inherit;padding:0 2px}
-  .sheet .ex{
-    margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;
-  }
-  .sheet .ex span{font-size:.85rem;background:var(--paper);border-radius:6px;padding:3px 10px}
-  .sheet .ex span.no{text-decoration:line-through;color:var(--muted)}
-  .sheet .fade{
-    position:relative;margin-top:-10px;padding-top:70px;text-align:center;
-    background:linear-gradient(rgba(255,255,255,0),#fff 55%);
-  }
-  .sheet .fade p{font-size:.95rem;color:var(--muted);margin-bottom:14px}
-
-  /* ---------- 받는 방법 ---------- */
-  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:2px solid var(--ink)}
-  .steps li{counter-increment:s;padding:22px 24px 0 0}
-  .steps li::before{content:counter(s);display:block;font-size:2.6rem;font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:14px;
-    background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .steps h3{font-size:1.1rem;letter-spacing:-.02em}
-  .steps p{margin-top:6px;color:var(--muted);font-size:.95rem}
-  .steps code{font-family:inherit;font-weight:700;color:var(--ink);background:#fff;border-radius:5px;padding:1px 6px}
-
-  /* ---------- 상담 ---------- */
-  .consult{background:var(--black);color:#fff}
-  .consult .sec-head p{color:#A9AFB9}
-  .services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2A2E36}
-  .services article{padding:28px 28px 32px 0;border-right:1px solid #2A2E36}
-  .services article + article{padding-left:28px}
-  .services article:last-child{border-right:0}
-  .services h3{font-size:1.25rem;letter-spacing:-.03em}
-  .services .when{margin-top:8px;color:#C9CDD4;font-size:.98rem}
-  .services ul{margin:16px 0 0 1.1em;color:#A9AFB9;font-size:.93rem}
-  .consult .cta-row{margin-top:48px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .consult .cta-row small{color:#A9AFB9;font-size:.9rem}
-
-  /* ---------- 약속 ---------- */
-  .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-  .promise div{border-left:3px solid var(--ink);padding-left:18px}
-  .promise h3{font-size:1.1rem;letter-spacing:-.02em}
-  .promise p{margin-top:6px;color:var(--muted);font-size:.95rem}
-
-  /* ---------- FAQ ---------- */
-  .faq{max-width:760px}
-  .faq details{border-bottom:1px solid var(--line)}
-  .faq summary{
-    list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:1.05rem;position:relative
-  }
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:1.6rem;font-weight:400;transition:transform .2s ease}
-  .faq details[open] summary::after{transform:rotate(45deg)}
-  .faq details p{padding:0 0 22px;color:#3A3F49}
-
   /* ---------- 푸터 ---------- */
   footer{background:var(--black);color:#9CA3AF;padding:56px 0 96px;font-size:.88rem}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
@@ -257,146 +163,77 @@
     box-shadow:0 10px 24px -8px rgba(0,0,0,.45);border-radius:999px;padding:14px 20px
   }
 
-  /* ---------- 반응형 ---------- */
-  @media (max-width:980px){
-    .library{grid-template-columns:repeat(2,1fr)}
-    .steps{grid-template-columns:repeat(2,1fr);row-gap:28px}
-    .preview .wrap{grid-template-columns:1fr;gap:40px}
-    .preview .sec-head{position:static}
-  }
-  @media (max-width:760px){
-    .top nav a:not(.btn){display:none}
-    .hero .wrap{grid-template-columns:1fr;min-height:auto;padding-top:48px;padding-bottom:40px;gap:8px}
-    .stack{height:400px;order:-1}
-    .stack .doc{width:200px;font-size:12px}
-    .sec{padding:72px 0}
-    .services{grid-template-columns:1fr}
-    .services article,.services article + article{padding:24px 0;border-right:0;border-bottom:1px solid #2A2E36}
-    .promise{grid-template-columns:1fr;gap:22px}
-    .sheet{padding:36px 22px}
-    .sheet ol > li{padding-left:46px}
-  }
-  @media (max-width:480px){
-    .library{grid-template-columns:1fr 1fr;gap:18px}
-    .item ul{display:none}
-    .steps{grid-template-columns:1fr}
-  }
+  /* ---------- 공통 섹션: 한 칸에 한 문장 ---------- */
+  .hero h1 em{font-style:normal;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sec{padding:112px 0;scroll-margin-top:60px}
+  .sec.white{background:#fff}
+  .sec h2{font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.25;letter-spacing:-.045em;font-weight:800;text-align:center;margin-bottom:52px}
 
-  /* ---------- 무료 10강 ---------- */
-  .fbooks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .fbook{display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
-  .fbook:hover{transform:translateY(-3px);box-shadow:0 16px 34px -18px rgba(22,24,29,.5)}
-  .fb-cover{background:#0C0D20;color:#fff;padding:24px 22px 20px;display:flex;flex-direction:column;gap:10px;min-height:190px}
-  .fb-cover span{font-size:.78rem;font-weight:700;color:#F2B33D;letter-spacing:.02em}
-  .fb-cover b{font-size:1.22rem;line-height:1.42;letter-spacing:-.03em;word-break:keep-all}
-  .fb-cover small{margin-top:auto;font-size:.78rem;color:#9AA0AE}
-  .fb-body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
-  .fb-sub{font-size:.95rem;color:var(--muted);line-height:1.6;word-break:keep-all}
-  .fb-body ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.92rem;line-height:1.5}
-  .fb-body li{padding-left:14px;position:relative}
-  .fb-body li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:2px;background:#F2B33D}
-  .fb-go{margin-top:auto;display:block;text-align:center;background:#0C0D20;color:#fff;border-radius:10px;padding:13px;font-weight:700;font-size:.95rem}
-  @media (max-width:980px){.fbooks{grid-template-columns:1fr}.fb-cover{min-height:0}}
-  .lessons{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .lessons a{display:flex;gap:18px;align-items:flex-start;background:#fff;border-radius:12px;padding:22px 24px;text-decoration:none;
-    box-shadow:0 1px 0 rgba(0,0,0,.04);transition:transform .15s ease,box-shadow .15s ease;height:100%}
-  .lessons a:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(22,24,29,.45)}
-  .lessons .no{flex:none;font-weight:800;font-size:1.5rem;letter-spacing:-.04em;line-height:1;width:2.2em;
-    background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lessons h3{font-size:1.08rem;letter-spacing:-.025em;line-height:1.4}
-  .lessons p{margin-top:4px;color:var(--muted);font-size:.92rem}
-  .lessons .go{margin-left:auto;flex:none;font-size:.82rem;font-weight:700;color:var(--ink);opacity:.5;padding-top:3px}
-  .free-cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .free-cta small{color:var(--muted)}
-  /* ---------- 단계별 상품 ---------- */
-  .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
-  .tier{background:#fff;border-radius:14px;padding:30px 28px;display:flex;flex-direction:column;border:1.5px solid transparent}
-  .tier.hot{border-color:var(--ink);box-shadow:0 24px 50px -28px rgba(22,24,29,.5)}
-  .tier .lv{font-size:.8rem;font-weight:800;color:var(--muted);letter-spacing:.02em}
-  .tier h3{margin-top:8px;font-size:1.3rem;letter-spacing:-.03em;line-height:1.3}
-  .tier .price{margin-top:14px;font-size:2rem;font-weight:800;letter-spacing:-.04em}
-  .tier .price small{font-size:.95rem;font-weight:600;color:var(--muted);margin-left:4px}
-  .tier .who{margin-top:6px;color:var(--muted);font-size:.93rem}
-  .tier ul{margin:18px 0 22px 1.1em;font-size:.93rem;color:#3A3F49}
-  .tier ul li{margin:4px 0}
-  .tier .btn{margin-top:auto;justify-content:center}
-  .tier .tag{display:inline-block;align-self:flex-start;font-size:.75rem;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--marker);color:#191600;margin-bottom:10px}
+  /* ---------- 무료: 상황 고르기 ---------- */
+  .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .pick{display:flex;flex-direction:column;background:#fff;border-radius:18px;padding:34px 30px 28px;min-height:250px;text-decoration:none;
+    transition:transform .2s ease,box-shadow .2s ease}
+  .pick:hover{transform:translateY(-3px);box-shadow:0 18px 36px -20px rgba(22,24,29,.5)}
+  .pick b{text-wrap:balance;font-size:1.55rem;line-height:1.3;letter-spacing:-.04em}
+  .pick span{margin-top:10px;color:var(--muted)}
+  .pick em{margin-top:auto;font-style:normal;font-weight:700}
+  .pick em::after{content:" →";color:var(--red)}
+
+  /* ---------- 4,900원 ---------- */
+  .library{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:960px;margin:0 auto}
+  .item{text-decoration:none;display:flex;flex-direction:column}
+  .item .doc{font-size:clamp(12px,1.4vw,17px);box-shadow:0 0 0 1px var(--line),0 18px 36px -20px rgba(22,24,29,.45);transition:transform .2s ease}
+  .item:hover .doc{transform:translateY(-3px)}
+  .item .meta{margin-top:20px;flex:1;display:flex;flex-direction:column}
+  .item h3{font-size:1.12rem;letter-spacing:-.03em;line-height:1.4}
+  .item .for{margin-top:4px;color:var(--muted);font-size:.95rem}
+  .item .buy{margin-top:auto;padding-top:12px;font-weight:700}
+  .item .buy::after{content:" →";color:var(--red)}
+
+  /* ---------- 5만원, 30만원 ---------- */
+  .ladder{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:960px;margin:0 auto}
+  .tier{background:#fff;border-radius:18px;padding:38px 34px 34px;display:flex;flex-direction:column}
+  .tier h3{font-size:1.3rem;letter-spacing:-.03em;line-height:1.35}
+  .tier .price{margin-top:10px;font-size:2.7rem;line-height:1.2;font-weight:800;letter-spacing:-.045em}
+  .tier .price small{font-size:1.05rem;font-weight:600;margin-left:3px}
+  .tier .who{margin:12px 0 30px;color:var(--muted)}
+  .tier .btn{margin-top:auto;justify-content:center;padding:16px}
   .tier.dark{background:var(--ink);color:#fff}
-  .tier.dark .who,.tier.dark .lv,.tier.dark .price small{color:#A9AFB9}
-  .tier.dark ul{color:#C9CDD4}
-  .ladder-note{margin-top:22px;color:var(--muted);font-size:.92rem}
-  .sheet .shot{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  .sheet .shot img{width:100%}
-  @media (max-width:980px){.ladder{grid-template-columns:1fr}.lessons{grid-template-columns:1fr}}
-  @media (max-width:480px){.lessons a{padding:18px}.lessons .go{display:none}}
+  .tier.dark .who{color:#C9CDD4}
 
-  /* ---------- 점 없는 목록, 설명형 상품 칸 ---------- */
-  .services ul,.item ul,.tier ul{list-style:none;margin-left:0}
-  .services ul li{padding:6px 0;border-bottom:1px solid #2A2E36}
-  .services ul li:last-child{border-bottom:0}
-  .tier .pitch{margin-top:16px;font-size:1rem;line-height:1.75;color:#2A2E36}
-  .tier .pitch + .pitch{margin-top:12px}
-  .tier .extra{margin:16px 0 24px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.7;color:var(--muted)}
-  .tier.dark .pitch{color:#E5E7EB}
-  .tier.dark .extra{color:#A9AFB9;border-top-color:#2A2E36}
-  /* ---------- 모바일 가독성 ---------- */
+  /* ---------- 대행 ---------- */
+  .last{background:var(--black);color:#fff;text-align:center}
+  .last h2{margin-bottom:16px}
+  .last p{color:#C9CDD4;margin-bottom:32px;font-size:1.08rem}
+
+  /* ---------- 반응형 ---------- */
   @media (max-width:760px){
-    body{font-size:16.5px;line-height:1.75}
+    body{font-size:16.5px}
     .wrap{padding:0 20px}
     .top .wrap{height:56px}
-    .hero .wrap{padding-top:40px;padding-bottom:48px;gap:28px}
-    .hero h1{font-size:2.3rem;line-height:1.24;letter-spacing:-.04em}
-    .hero .lead{margin-top:20px;font-size:1.06rem;line-height:1.8}
-    .now{margin-top:22px;font-size:.95rem}
-    .hero .actions{margin-top:26px;flex-direction:column}
-    .hero .actions .btn{width:100%;justify-content:center;padding:17px 20px;font-size:1.05rem}
+    .top nav a:not(.btn){display:none}
     .stack{display:none}
-    .tier .pitch br,.tier .extra br{display:none}
-    .tier .extra br{display:block;content:"";margin-top:6px}
-    .sec{padding:64px 0}
-    .sec-head{margin-bottom:28px}
-    .sec-head h2{font-size:1.5rem;line-height:1.42;letter-spacing:-.035em}
-    .sec-head p{margin-top:12px;font-size:1rem;line-height:1.75}
-    .lessons{gap:10px}
-    .lessons a{padding:20px 18px;gap:14px;border-radius:14px}
-    .lessons .no{font-size:1.25rem;width:1.8em;padding-top:2px}
-    .lessons h3{font-size:1.04rem;line-height:1.55;letter-spacing:-.02em}
-    .lessons p{margin-top:6px;font-size:.92rem;line-height:1.6}
-    .free-cta{flex-direction:column;align-items:stretch;text-align:center}
-    .free-cta .btn{justify-content:center;padding:16px}
-    .sheet{padding:30px 20px}
-    .sheet h3{font-size:1.25rem;line-height:1.5}
-    .ladder{gap:16px}
-    .tier{padding:28px 22px;border-radius:16px}
-    .tier h3{font-size:1.25rem;line-height:1.45}
-    .tier .price{font-size:1.85rem}
-    .tier .btn{width:100%;padding:16px}
-    .steps li{padding-right:0}
-    .steps p,.promise p{line-height:1.75}
-    .services h3{font-size:1.15rem}
-    .faq summary{font-size:1rem;line-height:1.55;padding:18px 36px 18px 0}
-    .faq details p{line-height:1.75}
-    .consult .cta-row .btn{width:100%;justify-content:center}
+    .hero .wrap{grid-template-columns:1fr;min-height:calc(100svh - 56px);padding-top:40px;padding-bottom:88px}
+    .hero h1{font-size:clamp(2.5rem,12vw,3.2rem);line-height:1.2}
+    .hero .actions .btn{width:100%;justify-content:center;padding:18px;font-size:1.08rem}
+    .sec{padding:76px 0}
+    .sec h2{margin-bottom:32px}
+    .last h2{margin-bottom:12px}
+    .picks,.ladder,.library{grid-template-columns:1fr}
+    .picks{gap:12px}
+    .pick{min-height:0;padding:26px 24px 22px}
+    .pick b{font-size:1.4rem}
+    .pick span{margin-top:6px}
+    .pick em{margin-top:20px}
+    .library{gap:24px}
+    .item{flex-direction:row;gap:20px;align-items:center}
+    .item .doc{width:120px;flex:none;font-size:8.6px;padding:18px 13px 12px}
+    .item .meta{margin-top:0}
+    .item .d-art,.item .d-top{display:none}
+    .item .d-title{font-size:1.85em}
+    .item .d-foot{font-size:1.1em}
+    .tier{padding:30px 24px 24px}
     .float-kakao{right:14px;bottom:14px;padding:13px 18px}
-  }
-  /* ---------- 내용 개편 (2026-12-29) ---------- */
-  .lessons.time .no{width:4.6em;font-size:1.35rem;line-height:1.3}
-  .ladder.two{grid-template-columns:repeat(2,1fr)}
-  .library .item .price{margin-top:10px;font-size:1.35rem;font-weight:800;letter-spacing:-.03em}
-  .library .item .say{margin:8px 0 16px;font-size:.92rem;color:#3A3F49;line-height:1.65}
-  .crop{aspect-ratio:1366/655;overflow:hidden}
-  .crop img{width:100%}
-  .after{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .after small{color:var(--muted);font-size:.92rem}
-  @media (max-width:980px){.ladder.two{grid-template-columns:1fr}}
-  @media (max-width:760px){
-    .lessons.time .no{width:4.7em;font-size:1.1rem}
-    .after{flex-direction:column;align-items:stretch;text-align:center}
-    .after .btn{justify-content:center;padding:16px}
-  }
-  @media (max-width:480px){
-    .library .item .say{font-size:.88rem}
-    .library .item .btn{padding:12px 8px;font-size:.9rem}
   }
 </style>
 </head>
@@ -406,9 +243,8 @@
   <div class="wrap">
     <a class="logo" href="#top">VM<b>code</b></a>
     <nav aria-label="주요 메뉴">
-      <a href="#leak">새는 돈</a>
       <a href="#free">무료 전자책</a>
-      <a href="#ebook">4,900원 전자책</a>
+      <a href="#ebook">전자책</a>
       <a href="#agency">대행</a>
       <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡 문의</a>
     </nav>
@@ -417,16 +253,13 @@
 
 <main id="top">
 
-  <!-- 히어로 -->
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1>월 100만원<br/>대행사가 하는 일<br/>하루 20분이면 돼요</h1>
-        <p class="lead">마케팅 대행사 대표가 직접 썼어요<br/>대행사가 한 달 동안 하는 일을 전부 펼쳐서<br/>사장님이 AI 하나 켜고 따라 하게 만들었어요</p>
-        <p class="now" aria-live="polite">지금 무료 공개 <strong id="changing-word">견적서 읽는 법</strong></p>
+        <h1>월 100만원<br/>대행사 일<br/><em>하루 20분</em>이면 돼요</h1>
+        <p class="lead">마케팅 대행사 대표가 직접 쓴 전자책</p>
         <div class="actions">
-          <a class="btn btn-kakao" href="#free">무료 전자책 3권 보기</a>
-          <a class="btn btn-ghost" href="#leak">새는 돈 먼저 확인</a>
+          <a class="btn btn-kakao" href="#free">무료로 3권 보기</a>
         </div>
       </div>
 
@@ -453,101 +286,36 @@
     </div>
   </section>
 
-  <!-- 업무 시간표: 숫자 근거는 무료 전자책 1의 4쪽 -->
-  <section class="sec" id="time">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>대행사가 매달 하는 일<br/>사장님이 하면 이만큼 걸려요</h2>
-        <p>한 번 배우고 AI와 같이 할 때 걸리는 시간이에요</p>
-      </div>
-      <ul class="lessons time">
-        <li><a href="#free"><span class="no">하루 5분</span><div><h3>리뷰 답글</h3><p>리뷰를 AI에 붙여넣고 세 줄 답글 받기</p></div></a></li>
-        <li><a href="#free"><span class="no">주 10분</span><div><h3>소식 글</h3><p>4주 치를 한 번에 써두고 사진만 그 주에</p></div></a></li>
-        <li><a href="#free"><span class="no">주 10분</span><div><h3>광고 확인</h3><p>전화, 길찾기, 예약 숫자 3개만 보기</p></div></a></li>
-        <li><a href="#free"><span class="no">한 편 15분</span><div><h3>블로그 글</h3><p>사진과 메모 한 줄 주고 AI 초안 받기</p></div></a></li>
-        <li><a href="#free"><span class="no">한 번 30분</span><div><h3>체험단 모집</h3><p>모집 문구 붙여넣고 직접 뽑기</p></div></a></li>
-        <li><a href="#free"><span class="no">처음 2시간</span><div><h3>플레이스 세팅</h3><p>키워드, 사진, 메뉴, 소개글 한 번에 끝내기</p></div></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 새는 돈 -->
-  <section class="sec preview" id="leak">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>지금 받은 견적서<br/>이 4줄부터 찾아보세요</h2>
-        <p>대행사를 직접 운영하니까 어디서 새는지 보여요 하나라도 있으면 이번 달 결제 전에 물어보세요</p>
-      </div>
-      <div class="sheet">
-        <div class="s-meta"><span>대행사에 매달 버리는 돈</span><span>무료</span></div>
-        <h3>매달 새는 돈 4가지</h3>
-        <ol>
-          <li><h4>첫 달에 끝난 일을 매달 결제</h4><p>플레이스 최적화는 <mark>대부분 첫 달에 끝나요</mark> 두 번째 달부터 무엇을 하는지 물어보세요</p></li>
-          <li><h4>멈추면 사라지는 트래픽</h4><p>진짜 손님이 아닌 클릭이에요 월 20만원이면 <mark>1년에 240만원</mark>이 그렇게 나가요</p></li>
-          <li><h4>광고비 안에 숨은 운영비</h4><p>50만원을 냈는데 <mark>광고에는 35만원만</mark> 쓰였을 수 있어요 소진 금액 캡처를 받아보세요</p></li>
-          <li><h4>대행사 이름으로 된 계정</h4><p>해지하는 날 <mark>블로그도 광고 기록도 같이 떠나요</mark> 대표 관리자가 누구인지 오늘 확인하세요</p></li>
-        </ol>
-        <div class="fade">
-          <p>계산표와 대행사에 보낼 질문 10개가 이어져요</p>
-          <a class="btn btn-ink" href="guides/vmcode-free-money.pdf" target="_blank" rel="noopener">우리 가게 새는 돈 계산하기</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 무료 전자책 3권 -->
+  <!-- 무료 전자책 3권: 추가할 때는 a.pick 하나 복사 -->
   <section class="sec" id="free">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>지금 어디가 제일 답답하세요</h2>
-        <p>가까운 것 하나만 고르세요 누르면 바로 열려요 가입도 연락처도 필요 없어요</p>
-      </div>
-      <!-- 책 추가하는 법: a.fbook 하나 복사, 상황 제목 쪽수 목차 PDF 경로만 바꾸기 -->
-      <div class="fbooks">
-        <a class="fbook" href="guides/vmcode-free-money.pdf" target="_blank" rel="noopener">
-          <div class="fb-cover"><span>대행사에 돈을 내고 있다면</span><b>사장님이 대행사에 매달 버리는 돈, 계산해 드립니다</b><small>무료 전자책 12쪽</small></div>
-          <div class="fb-body"><p class="fb-sub">견적서 옆에 펴두고 10분, 끊을 돈이 숫자로 나와요</p><ul><li>항목마다 실제로 하는 일</li><li>우리 가게 버리는 돈 계산표</li><li>대행사에 그대로 보내는 질문 10개</li></ul><span class="fb-go">무료로 바로 보기</span></div>
+      <h2>어떤 사장님이세요</h2>
+      <div class="picks">
+        <a class="pick" href="guides/vmcode-free-money.pdf" target="_blank" rel="noopener">
+          <b>대행사비가 아까워요</b>
+          <span>매달 버리는 돈 계산하기</span>
+          <em>무료 12쪽 바로 보기</em>
         </a>
-        <a class="fbook" href="guides/vmcode-free-ads.pdf" target="_blank" rel="noopener">
-          <div class="fb-cover"><span>광고를 켰는데 조용하다면</span><b>광고비 쓰는데 손님이 안 오는 가게의 공통점 7가지</b><small>무료 전자책 11쪽</small></div>
-          <div class="fb-body"><p class="fb-sub">광고비 올리기 전에 새는 구멍부터 막으세요</p><ul><li>1분이면 끝나는 7문항 체크</li><li>안 오는 손님에게 나가는 돈 막기</li><li>광고 문구 10개 뽑는 AI 명령</li></ul><span class="fb-go">무료로 바로 보기</span></div>
+        <a class="pick" href="guides/vmcode-free-ads.pdf" target="_blank" rel="noopener">
+          <b>광고해도 손님이 안 와요</b>
+          <span>손님 안 오는 가게의 공통점 7가지</span>
+          <em>무료 11쪽 바로 보기</em>
         </a>
-        <a class="fbook" href="guides/vmcode-place-10.pdf" target="_blank" rel="noopener">
-          <div class="fb-cover"><span>옆 가게만 붐빈다면</span><b>대행사가 절대 안 알려주는 플레이스 상위 가게들의 비밀</b><small>무료 전자책 13쪽</small></div>
-          <div class="fb-body"><p class="fb-sub">같은 동네 같은 메뉴, 눌리는 가게는 화면부터 달라요</p><ul><li>대표키워드 5칸 채우는 공식</li><li>클릭을 가르는 첫 사진 3장</li><li>답글, 쿠폰, 소식 끝내기</li></ul><span class="fb-go">무료로 바로 보기</span></div>
+        <a class="pick" href="guides/vmcode-place-10.pdf" target="_blank" rel="noopener">
+          <b>옆 가게만 붐벼요</b>
+          <span>플레이스 상위 가게들의 비밀</span>
+          <em>무료 13쪽 바로 보기</em>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 화면 따라 하기 -->
-  <section class="sec preview" id="preview">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>읽는 책이 아니라<br/>따라 누르는 책이에요</h2>
-        <p>누를 곳마다 빨간 번호를 달았어요 스마트플레이스를 옆에 켜두고 번호대로만 누르세요</p>
-      </div>
-      <div class="sheet">
-        <div class="s-meta"><span>플레이스 상위 가게들의 비밀</span><span>01</span></div>
-        <h3>처음 오는 손님은 가게 이름을 몰라요, 동네와 메뉴를 쳐요</h3>
-        <div class="shot crop"><img src="guides/preview-01.png" alt="스마트플레이스 업체정보에서 대표키워드 칸에 빨간 1번 표시" loading="lazy" /></div>
-        <div class="fade">
-          <p>그 말을 넣는 곳이 대표키워드 5칸이에요</p>
-          <a class="btn btn-ink" href="guides/vmcode-place-10.pdf" target="_blank" rel="noopener">5칸 채우는 공식 보기</a>
-        </div>
       </div>
     </div>
   </section>
 
   <!-- 4,900원 전자책 -->
-  <section class="sec" id="ebook">
+  <section class="sec white" id="ebook">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>오늘 저녁에 하나씩 끝내세요<br/>한 권 4,900원</h2>
-        <p>커피 한 잔 값으로 하나를 제대로 끝내는 책이에요 급한 것부터 고르세요</p>
-      </div>
+      <h2>하나씩 끝내는 책<br/>한 권 4,900원</h2>
       <div class="library">
-        <article class="item">
+        <a class="item" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">
           <div class="doc" aria-hidden="true">
             <div class="d-top"><span>VMcode 전자책</span><span>PDF</span></div>
             <div class="d-art"><div class="art-flow"><span>세팅</span><em>›</em><span>리뷰</span><em>›</em><span class="on">광고</span></div></div>
@@ -556,13 +324,11 @@
           </div>
           <div class="meta">
             <h3>따라 누르기만 하면 끝나는 플레이스</h3>
-            <p class="for">네이버에서 우리 가게가 안 보일 때</p>
-            <p class="price">4,900원</p>
-            <p class="say">세팅 30항목 점수표, 업종별 소개글 6개, 상황별 답글 12개, 붙여넣는 AI 명령 12개</p>
-            <a class="btn btn-ink" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 구매하기</a>
+            <p class="for">가게가 검색에 안 보일 때</p>
+            <p class="buy">카톡으로 구매하기</p>
           </div>
-        </article>
-        <article class="item">
+        </a>
+        <a class="item" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">
           <div class="doc" aria-hidden="true">
             <div class="d-top"><span>VMcode 전자책</span><span>PDF</span></div>
             <div class="d-art"><ol class="art-check"><li class="done">비즈프로필 채우기</li><li class="done">폰으로 사진 찍기</li><li>제목 30자 쓰기</li><li>광고 켜기</li></ol></div>
@@ -571,13 +337,11 @@
           </div>
           <div class="meta">
             <h3>당근 광고 30분 세팅</h3>
-            <p class="for">오늘 저녁부터 동네에 알리고 싶을 때</p>
-            <p class="price">4,900원</p>
-            <p class="say">타이머 켜고 따라 하는 순서, 동네 고르는 법, 바꿔 쓰는 제목 공식 5개, 켠 뒤 2주 할 일</p>
-            <a class="btn btn-ink" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 구매하기</a>
+            <p class="for">동네에 바로 알리고 싶을 때</p>
+            <p class="buy">카톡으로 구매하기</p>
           </div>
-        </article>
-        <article class="item">
+        </a>
+        <a class="item" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">
           <div class="doc" aria-hidden="true">
             <div class="d-top"><span>VMcode 전자책</span><span>PDF</span></div>
             <div class="d-art"><div class="art-reply"><p>사진 3장, 비 오는 날 포장 12팀</p><p class="me">초안 다 썼어요</p></div></div>
@@ -586,170 +350,41 @@
           </div>
           <div class="meta">
             <h3>하루 5분 블로그 AI</h3>
-            <p class="for">블로그가 몇 달째 멈춰 있을 때</p>
-            <p class="price">4,900원</p>
-            <p class="say">사진 3장과 메모 한 줄이면 초안이 나와요 가게 정보 카드와 AI 명령 6개까지</p>
-            <a class="btn btn-ink" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 구매하기</a>
+            <p class="for">블로그가 멈춰 있을 때</p>
+            <p class="buy">카톡으로 구매하기</p>
           </div>
-        </article>
-        <article class="item soon">
-          <div class="doc" aria-hidden="true">
-            <div class="d-top"><span>VMcode 전자책</span><span>PDF</span></div>
-            <div class="d-art"><div class="art-search"><div class="bar">망원동 칼국수 <i></i></div><ul><li><mark>망원동 칼국수</mark></li><li>망원역 점심</li><li>바지락칼국수</li></ul></div></div>
-            <div class="d-title">파워링크 첫 달 30만원 날리는 이유</div>
-            <div class="d-foot"><span>사장님용</span><span>준비 중</span></div>
-          </div>
-          <div class="meta">
-            <h3>파워링크 첫 달 30만원 날리는 이유</h3>
-            <p class="for">네이버 검색광고를 처음 켤 때</p>
-            
-            <p class="say">키워드, 입찰가, 시간 설정까지 켜기 전에 볼 한 권을 쓰고 있어요</p>
-            <span class="btn">준비 중</span>
-          </div>
-        </article>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- 5만원, 30만원 -->
-  <section class="sec" id="all" style="padding-top:0">
+  <section class="sec" id="all">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>대행사 없이<br/>통째로 돌리고 싶다면</h2>
-        <p>대행사에 한 달 낼 돈보다 적은 돈으로 방법을 가져가세요</p>
-      </div>
-      <div class="ladder two">
-        <article class="tier hot">
-          <span class="tag">대행사 쓰는 사장님 필독</span>
-          <span class="lv">실무 매뉴얼 25쪽</span>
-          <h3>월 100만원 대행사가 하는 일, 사장님 혼자 하루 20분</h3>
+      <h2>대행사 한 달 일<br/>다 합쳐도 8시간이에요</h2>
+      <div class="ladder">
+        <article class="tier">
+          <h3>대행사 실무 매뉴얼</h3>
           <p class="price">50,000<small>원</small></p>
-          <p class="who">직접 하든 맡기든 손해 보기 싫은 사장님</p>
-          <p class="pitch">대행사 주차별 업무표를 펼치면 다 합쳐도 한 달 8시간이에요</p>
-          <p class="pitch">체험단 모집부터 정산, 광고 운영표, 월 보고서 양식까지 대행사가 쓰는 순서 그대로 담았어요</p>
-          <p class="extra">도장 찍기 전에 걸러야 할 견적서 6줄, 맡기기 전 체크리스트 12개도 들어 있어요</p>
-          <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 구매하기</a>
+          <p class="who">대행사가 쓰는 순서 그대로 25쪽</p>
+          <a class="btn btn-ink" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 구매하기</a>
         </article>
         <article class="tier dark">
-          <span class="tag">1기 20명</span>
-          <span class="lv">졸업 키트</span>
-          <h3>대행사 졸업, 내 가게 마케팅 1년 치를 3시간에 끝내는 법</h3>
+          <h3>대행사 졸업 키트</h3>
           <p class="price">300,000<small>원</small></p>
-          <p class="who">옆에서 같이 봐줄 사람이 필요한 사장님</p>
-          <p class="pitch">전자책과 매뉴얼 전부에 우리 가게 플레이스 1:1 점검을 더했어요</p>
-          <p class="pitch">내 가게 전용 AI 명령과 30일 실행표까지 받아서 그대로 하면 돼요</p>
-          <p class="extra">막히면 사장님 카톡방에서 바로 물어보세요 직접 봐드려야 해서 1기는 20명만 받아요</p>
-          <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 1기 사전 신청</a>
+          <p class="who">책 전부와 우리 가게 1:1 점검, 1기 20명</p>
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 사전 신청</a>
         </article>
       </div>
-      <p class="ladder-note">카톡으로 계좌를 안내드려요 입금 확인되면 PDF를 바로 보내드려요</p>
-    </div>
-  </section>
-
-  <!-- 검색량 조회 -->
-  <section class="sec" id="how" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>우리 동네 손님은<br/>한 달에 몇 번 검색할까요</h2>
-        <p>카톡에 키워드만 보내면 네이버 월간 검색량을 무료로 알려드려요</p>
-      </div>
-      <ol class="steps">
-        <li>
-          <h3>채널 열기</h3>
-          <p>카카오톡에서 VMcode 채널을 열어요</p>
-        </li>
-        <li>
-          <h3>버튼 누르기</h3>
-          <p><code>키워드 검색량 조회</code>를 눌러요</p>
-        </li>
-        <li>
-          <h3>동네와 메뉴 보내기</h3>
-          <p><code>망원동 칼국수</code>처럼 손님이 칠 말을 보내요</p>
-        </li>
-        <li>
-          <h3>숫자 보고 고르기</h3>
-          <p>같이 많이 찾는 키워드까지 보고 5칸에 넣어요</p>
-        </li>
-      </ol>
-      <p class="after"><a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">우리 동네 검색량 보기</a></p>
     </div>
   </section>
 
   <!-- 대행 -->
-  <section class="sec consult" id="agency">
+  <section class="sec last" id="agency">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>하루 20분도 없는 사장님은<br/>저희가 대신 할게요</h2>
-        <p>책에 적은 순서 그대로 해드려요 계정은 사장님 이름으로 두고, 한 일은 화면으로 보여드려요</p>
-      </div>
-      <div class="services">
-        <article>
-          <h3>플레이스</h3>
-          <p class="when">검색해도 우리 가게가 안 보일 때</p>
-          <ul>
-            <li>대표키워드, 소개글 새로 쓰기</li>
-            <li>사진 순서, 메뉴, 오시는 길 정리</li>
-            <li>쿠폰, 소식 세팅</li>
-          </ul>
-        </article>
-        <article>
-          <h3>블로그</h3>
-          <p class="when">쓸 말은 많은데 앉을 시간이 없을 때</p>
-          <ul>
-            <li>손님이 찾는 키워드로 글감 잡기</li>
-            <li>가게 사진으로 글 쓰기</li>
-            <li>발행 일정 관리</li>
-          </ul>
-        </article>
-        <article>
-          <h3>인스타, 틱톡</h3>
-          <p class="when">계정은 만들었는데 멈춰 있을 때</p>
-          <ul>
-            <li>계정 방향 잡기</li>
-            <li>게시물 기획과 제작</li>
-            <li>운영 대행</li>
-          </ul>
-        </article>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 대행 문의</a>
-        <small>가게 이름만 보내주세요 뭐부터 해야 할지 먼저 말씀드려요</small>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>사장님들이 먼저 묻는 것</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>무료 전자책 3권은 어떻게 봐요</summary>
-          <p>제목을 누르면 바로 열려요 가입도 연락처도 필요 없어요</p>
-        </details>
-        <details>
-          <summary>셋 중에 뭐부터 볼까요</summary>
-          <p>대행사에 돈을 내고 있으면 첫 번째, 광고를 돌리고 있으면 두 번째, 아직 아무것도 안 했으면 세 번째부터 보세요</p>
-        </details>
-        <details>
-          <summary>유료 전자책은 어떻게 사요</summary>
-          <p>카톡 VMcode 채널에 전자책 구매라고 보내주세요 계좌를 안내드리고, 입금 확인되면 PDF를 바로 보내드려요</p>
-        </details>
-        <details>
-          <summary>AI를 한 번도 안 써봤어요</summary>
-          <p>챗GPT든 클로드든 하나만 켜면 돼요 책에 있는 명령을 붙여넣고 우리 가게 말만 바꾸면 끝이에요</p>
-        </details>
-        <details>
-          <summary>산 다음에 네이버 화면이 바뀌면요</summary>
-          <p>바뀐 부분을 고친 판을 다시 보내드려요</p>
-        </details>
-        <details>
-          <summary>음식점이 아니어도 되나요</summary>
-          <p>카페, 미용, 병원, 학원, 운동처럼 네이버 지도에 뜨는 업종이면 다 돼요</p>
-        </details>
-      </div>
+      <h2>20분도 없으시면<br/>저희가 해드려요</h2>
+      <p>플레이스, 블로그, 인스타, 틱톡</p>
+      <a class="btn btn-kakao" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 대행 문의</a>
     </div>
   </section>
 
@@ -781,22 +416,5 @@
   카톡 문의
 </a>
 
-<script>
-  // 히어로의 지금 무료 공개 문구가 돌아가요 강이 늘면 여기에 이름 추가
-  const words = ["견적서 읽는 법", "대행사에 보낼 질문 10개", "새는 광고비 막기", "대표키워드 5칸", "첫 사진 3장"];
-  const span = document.getElementById("changing-word");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduce && words.length > 1) {
-    let i = 0;
-    setInterval(() => {
-      span.style.opacity = 0;
-      setTimeout(() => {
-        i = (i + 1) % words.length;
-        span.textContent = words[i];
-        span.style.opacity = 1;
-      }, 250);
-    }, 2800);
-  }
-</script>
 </body>
 </html>
