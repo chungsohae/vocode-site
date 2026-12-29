@@ -24,7 +24,7 @@
 
   /* 스크롤에 물린 것들 */
   const nav = $('.nav'), turn = $('.turn'), hero = $('.hero');
-  const bars = $$('.turn .bars i'), A = $('.turn .a'), B = $('.turn .b'), real = $('.turn video');
+  const bars = $$('.turn .bars i'), A = $('.turn .a'), B = $('.turn .b');
   const zones = $$('[data-zone]');
   let last = scrollY, heroP = 0;
   function onScroll() {
@@ -42,13 +42,8 @@
       const r = turn.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh));
       bars.forEach((b, i) => { const s = +b.dataset.at; b.style.transform = `scaleX(${ease(clamp((p - s) / .2))})`; });
       A.style.opacity = 1 - clamp((p - .1) / .09);
-      B.style.opacity = clamp((p - .62) / .14);
-      B.style.transform = `translateY(${(1 - ease(clamp((p - .62) / .2))) * 40}px)`;
-      turn.style.setProperty('--end', clamp((p - .5) / .2));
-      real.style.opacity = clamp((p - .5) / .2);
-      real.style.transform = `scale(${1.12 - .12 * clamp((p - .5) / .5)})`;
-      if (p > .2 && r.bottom > 0 && real.paused && !calm) { if (!real.src) real.src = real.dataset.src; real.play().catch(() => {}); }
-      if ((p <= .2 || r.bottom < 0) && !real.paused) real.pause();
+      B.style.opacity = clamp((p - .6) / .12);
+      B.style.transform = `translateY(${(1 - ease(clamp((p - .6) / .2))) * 40}px)`;
       if (zone === turn) tone = p > .5 ? 'black' : 'paper';
     }
     nav.classList.toggle('on-paper', tone === 'paper');
