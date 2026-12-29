@@ -8,6 +8,22 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
   $$('[data-in]').forEach(e => { if (!e.closest('.hero')) io.observe(e); });
 
+  /* 카드 묶음 */
+  $$('.self,.offer,.proof,.ways,.covers').forEach(g => $$('.job,article,li', g).forEach((e, i) => { e.classList.add('step'); e.style.setProperty('--i', i); io.observe(e); }));
+
+  /* 첫 화면의 주요 버튼 하나만 커서에 살짝 끌려와요 */
+  const pull = $('.hero .btn:not(.line)');
+  if (pull && !calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    pull.classList.add('pull');
+    const box = pull.parentElement;
+    addEventListener('pointermove', e => {
+      const r = box.getBoundingClientRect(), w = pull.offsetWidth, h = pull.offsetHeight;
+      const x = e.clientX - (r.left + pull.offsetLeft - box.offsetLeft + w / 2), y = e.clientY - (r.top + h / 2);
+      const near = Math.abs(x) < w / 2 + 72 && Math.abs(y) < h / 2 + 72;
+      pull.style.transform = near ? `translate(${clamp(x * .06, -6, 6).toFixed(1)}px,${clamp(y * .1, -5, 5).toFixed(1)}px)` : '';
+    }, { passive: true });
+  }
+
   /* 스크롤하면 켜지는 문장: 낱말로 쪼개요 */
   const say = $('.say p');
   let words = [];
