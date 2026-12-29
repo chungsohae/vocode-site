@@ -118,7 +118,7 @@ void main(){
     const phone = W < 861;
     /* 폰은 얼굴을 위쪽에 크게, PC는 화면 전체에 */
     const h = phone ? Math.max(H * .66, W * 1.25) : Math.max(H * 1.1, W * .575), w = h * 1.75;
-    const cx = phone ? W * .5 - .13 * w : w * .5 - W * .05, cy = phone ? H * .345 : H * .46;
+    const cx = phone ? W * .5 - .13 * w : Math.min(w * .5 - W * .05, W * .967 - .345 * w), cy = phone ? H * .345 : H * .46;
     const i = calm ? 1 : ease(clamp((now - t0) / 2200));
     /* 손을 대지 않으면 빛이 얼굴 위를 천천히 돌아요 */
     const t = now / 1000, free = tx < -900;
