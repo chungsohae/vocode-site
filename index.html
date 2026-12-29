@@ -1,56 +1,137 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VMcode Intro</title>
-  <style>
-    * {
-      margin: 0; 
-      padding: 0; 
-      box-sizing: border-box;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #000;
-    }
-    .video-container {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-    .background-video {
-      position: absolute;
-      top: 50%; 
-      left: 50%;
-      transform: translate(-50%, -50%);
-      min-width: 100%;
-      min-height: 100%;
-      object-fit: cover;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VMcode, 마케팅 이제 AI로 직접 하세요</title>
+<meta name="description" content="대행사가 하던 일을 하루 20분으로 줄여 드립니다 어려우시면 저희가 맡겠습니다" />
+<meta property="og:title" content="VMcode, 마케팅 이제 AI로 직접 하세요" />
+<meta property="og:description" content="대행사가 하던 일을 하루 20분으로 줄여 드립니다 어려우시면 저희가 맡겠습니다" />
+<meta property="og:image" content="https://www.vmcode.app/assets/og.jpg" />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#050404" />
+<link rel="canonical" href="https://www.vmcode.app/" />
+<link rel="icon" href="assets/icon.png" />
+<link rel="stylesheet" href="assets/font/WantedSansVariable.css" />
+<link rel="stylesheet" href="assets/site.css" />
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <div class="video-container">
-    <video 
-      class="background-video"
-      src="최종본.mp4"  
-      autoplay
-      muted
-      playsinline
-      preload="auto"
-    ></video>
-  </div>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="nav">
+  <a class="mark" href="#main" aria-label="VMcode 처음으로"><svg viewBox="0 0 26 26" aria-hidden="true"><g stroke-linecap="square" stroke-width="2.6" fill="none"><path stroke="#D3213F" d="M9.6 2.8 23 18"/><path stroke="currentColor" d="M5.2 4.6 19.4 20.8"/><path stroke="#D3213F" d="M3.6 9.6 14.6 22"/><path stroke="#E07A4A" d="M3.2 15.6 9.4 22.6"/></g></svg>VMcode</a>
+  <nav aria-label="주요 메뉴">
+    <a class="pc" href="#self">직접 하기</a>
+    <a class="pc" href="#trust">맡기기</a>
+    <a href="books.html">전자책</a>
+    <a href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">상담</a>
+  </nav>
+</header>
+<main id="main">
 
-  <script>
-    const video = document.querySelector('.background-video');
-    video.addEventListener('ended', () => {
-      window.location.href = 'main.html';
-    });
-  </script>
+  <section class="hero" data-zone="hero" data-video="assets/lion.mp4">
+    <img class="pic" src="assets/lion.jpg" alt="" fetchpriority="high" />
+    <canvas aria-hidden="true"></canvas>
+    <div class="copy">
+      <div>
+        <h1 class="xl rise" data-in><span><span>마케팅</span></span><span><span>이제 AI로</span></span><span><span>직접 하세요</span></span></h1>
+        <p class="lead fade" data-in>대행사가 하던 일, 하루 20분이면 됩니다</p>
+      </div>
+      <div class="acts fade" data-in>
+        <a class="btn" href="#self">직접 하기<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
+        <a class="btn line" href="#trust">맡기기<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="say" data-zone="paper">
+    <p>대행사가 한 달 동안 하는 일<br/>전부 합쳐도 8시간입니다<br/>이제 초안은 AI가 쓰고<br/>사장님은 확인만 하시면 됩니다</p>
+  </section>
+
+  <section class="self" id="self" data-zone="paper">
+    <div class="head">
+      <h2 class="lg rise" data-in><span><span>넣으면</span></span><span><span>바로 나옵니다</span></span></h2>
+      <a class="go" href="books.html">방법은 전자책에 있습니다<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
+    </div>
+    <div class="job open">
+      <button type="button" aria-expanded="true" aria-controls="job0"><span>리뷰 답글</span><span>하루 5분</span></button>
+      <div class="body" id="job0"><div><div class="pair">
+        <div class="put"><b>받은 리뷰를 그대로 붙여넣습니다</b><p>국물이 진하고 좋았는데 주말이라 조금 기다렸어요</p></div>
+        <div class="get"><b>AI가 쓴 초안</b><p>주말에 기다려 주셔서 감사합니다<br/>진한 국물은 매일 아침 새로 끓이고 있어요<br/>평일 두 시쯤 오시면 바로 앉으실 수 있으니 다음엔 편하게 들러 주세요</p></div>
+      </div></div></div>
+    </div>
+    <div class="job">
+      <button type="button" aria-expanded="false" aria-controls="job1"><span>블로그 글</span><span>한 편 15분</span></button>
+      <div class="body" id="job1"><div><div class="pair">
+        <div class="put"><b>사진 몇 장과 메모 세 줄을 줍니다</b><p>비 오는 날, 바지락칼국수, 면은 매일 아침 반죽</p></div>
+        <div class="get"><b>AI가 쓴 초안</b><p>비 오는 날이면 유독 바지락칼국수를 찾는 분이 많습니다<br/>저희는 매일 아침 그날 쓸 만큼만 반죽합니다<br/>오늘은 면을 써는 순서부터 보여드리겠습니다</p></div>
+      </div></div></div>
+    </div>
+    <div class="job">
+      <button type="button" aria-expanded="false" aria-controls="job2"><span>소식 글</span><span>주 10분</span></button>
+      <div class="body" id="job2"><div><div class="pair">
+        <div class="put"><b>이번 달 알릴 일을 적습니다</b><p>새 메뉴 들깨칼국수, 둘째 주 월요일 휴무</p></div>
+        <div class="get"><b>AI가 쓴 초안</b><p>들깨칼국수를 새로 시작합니다<br/>둘째 주 월요일은 하루 쉬어 갑니다<br/>네 주 치 소식을 한 번에 써두고, 사진만 그 주에 바꿔 올립니다</p></div>
+      </div></div></div>
+    </div>
+    <div class="job">
+      <button type="button" aria-expanded="false" aria-controls="job3"><span>광고 확인</span><span>주 10분</span></button>
+      <div class="body" id="job3"><div><div class="pair">
+        <div class="put"><b>숫자 세 개만 봅니다</b><p>전화, 길찾기, 예약</p></div>
+        <div class="get"><b>이렇게 판단합니다</b><p>클릭이 많아도 이 셋이 그대로면 문구부터 고칩니다<br/>셋 중 하나라도 늘었다면 그 광고에 예산을 더합니다</p></div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <section class="turn" data-zone="paper">
+    <div class="stage">
+      <div class="words"><h2 class="xl a">그래도<br/>어려우시면</h2></div>
+      <div class="bars" aria-hidden="true"><i style="top:0.0%;background:#D3213F" data-at="0.120"></i><i style="top:12.5%;background:#E07A4A" data-at="0.172"></i><i style="top:25.0%;background:#EFE6DF" data-at="0.225"></i><i style="top:37.5%;background:#2F5D85" data-at="0.138"></i><i style="top:50.0%;background:#D3213F" data-at="0.190"></i><i style="top:62.5%;background:#E07A4A" data-at="0.242"></i><i style="top:75.0%;background:#D3213F" data-at="0.155"></i><i style="top:87.5%;background:#2F5D85" data-at="0.208"></i><i style="top:0.0%;background:#050404" data-at="0.340"></i><i style="top:12.5%;background:#050404" data-at="0.428"></i><i style="top:25.0%;background:#050404" data-at="0.375"></i><i style="top:37.5%;background:#050404" data-at="0.463"></i><i style="top:50.0%;background:#050404" data-at="0.410"></i><i style="top:62.5%;background:#050404" data-at="0.358"></i><i style="top:75.0%;background:#050404" data-at="0.445"></i><i style="top:87.5%;background:#050404" data-at="0.393"></i></div>
+      <video data-src="assets/lion.mp4" poster="assets/lion.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <div class="words end"><h2 class="xl b">저희가<br/>맡겠습니다</h2></div>
+    </div>
+  </section>
+
+  <section class="trust" id="trust" data-zone="black">
+    <div class="offer">
+      <article>
+        <h3>마케팅 대행</h3>
+        <p>플레이스, 블로그, 인스타, 틱톡, 광고<br/>기획부터 실행까지 전부 맡습니다<br/>계정은 사장님 이름으로 둡니다</p>
+      </article>
+      <article>
+        <h3>마케팅 컨설팅</h3>
+        <p>가게를 함께 들여다보고<br/>무엇부터 할지 순서를 정합니다<br/>실행은 직접 하셔도, 맡기셔도 됩니다</p>
+      </article>
+    </div>
+    <ul class="proof">
+      <li><strong><small class="pre">약</small>3<small>배</small></strong><div><b>서울 점술원</b><span>글을 올린 뒤 3일 동안의 플레이스 클릭, 그 전 3일과 비교</span></div></li>
+      <li><strong>2<small>호점</small></strong><div><b>시흥 칼국수집</b><span>1호점을 마친 뒤 2호점도 맡기셨습니다</span></div></li>
+      <li><strong>2<small>위</small></strong><div><b>성남 쭈꾸미집</b><span>상대원 쭈꾸미 검색, 2026년 12월 1일</span></div></li>
+    </ul>
+  </section>
+
+  <section class="pick" data-zone="black" aria-label="시작하기">
+    <a href="books.html"><p>전자책으로 오늘부터 하나씩</p><span class="lg">직접 하기<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></span></a>
+    <a href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener"><p>가게 이름만 보내주시면 됩니다</p><span class="lg">맡기기<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></span></a>
+  </section>
+
+</main>
+<footer>
+  <div>
+    <a class="mark" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><g stroke-linecap="square" stroke-width="2.6" fill="none"><path stroke="#D3213F" d="M9.6 2.8 23 18"/><path stroke="currentColor" d="M5.2 4.6 19.4 20.8"/><path stroke="#D3213F" d="M3.6 9.6 14.6 22"/><path stroke="#E07A4A" d="M3.2 15.6 9.4 22.6"/></g></svg>VMcode</a>
+    <address>
+      상호 VMcode, 사업자등록번호 266-59-00632<br/>
+      전문기술서비스업 (광고대행업)<br/>
+      서울 강남구 테헤란로70길 12, H타워 402호<br/>
+      <a href="tel:01029916601">010-2991-6601</a>, <a href="mailto:younhut2@gmail.com">younhut2@gmail.com</a>
+    </address>
+  </div>
+  <nav aria-label="채널">
+    <a href="https://www.instagram.com/vmcode_/" target="_blank" rel="noopener">인스타그램</a>
+    <a href="https://www.tiktok.com/@vmcode_" target="_blank" rel="noopener">틱톡</a>
+    <a href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카카오톡</a>
+  </nav>
+</footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
-
