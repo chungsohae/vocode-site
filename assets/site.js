@@ -164,6 +164,7 @@
       B.style.transform = `scale(${1.12 - ease(clamp((p - .56) / .3)) * .12})`;
       if (zone === turn) tone = p > .46 ? 'black' : 'paper';
     }
+    nav.classList.toggle('on-light', tone === 'hero' && hero.classList.contains('light'));
     nav.classList.toggle('on-paper', tone === 'paper');
     nav.classList.toggle('on-black', tone === 'black');
   }
@@ -171,7 +172,7 @@
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; onScroll(); }); } };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); onScroll();
 
-  /* 첫 화면: 대리석 사자. 스크롤하면 천천히 뒤로 물러나요 */
+  /* 첫 화면: 스크롤하면 천천히 뒤로 물러나요 */
   if (!hero) return;
   const net = navigator.connection, slow = net && (net.saveData || /2g/.test(net.effectiveType));
   const film = $('.film', hero), plane = $('.plane', hero);
@@ -188,16 +189,13 @@
     $$('[data-in]', hero).forEach(e => e.classList.add('in'));
     hero.classList.add('live');
     if (calm || slow) return;
-    const v = $('video', hero);
-    v.src = v.dataset.src;
-    v.addEventListener('playing', () => v.classList.add('on'), { once: true });
-    v.play().catch(() => {});
-    let wet;
-    const im = $('img', film), pour = () => { try { wet = window.liquid && liquid(hero, film, im, v); } catch (e) {} };
-    im.complete ? pour() : im.addEventListener('load', pour, { once: true });
-    /* 첫 화면을 지나가면 멈춰서 기기를 쉬게 해요 */
-    let up = true;
-    addEventListener('scroll', () => { const on = scrollY < innerHeight; if (on === up) return; up = on; on ? v.play().catch(() => {}) : v.pause(); if (wet) wet(on); }, { passive: true });
+    /* 색이 들어간 그림은 나중에 받아요 */
+    const im = $('img', film), low = new Image();
+    let wet, up = true;
+    const pour = () => { try { wet = window.liquid && liquid(hero, film, im, low); if (wet && !up) wet(false); } catch (e) {} };
+    const next = () => { low.onload = pour; low.src = im.currentSrc.replace('.jpg', '-c.jpg'); };
+    im.complete ? next() : im.addEventListener('load', next, { once: true });
+    addEventListener('scroll', () => { const on = scrollY < innerHeight; if (on !== up) { up = on; if (wet) wet(on); } }, { passive: true });
   };
 
   /* 인트로: 한 번 방문에 한 번만 */

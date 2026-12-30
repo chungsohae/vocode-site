@@ -1,5 +1,5 @@
-/* 첫 화면: 커서로 휘저으면 대리석 밑에서 브랜드 색 사자가 물결처럼 드러나요 */
-window.liquid = (hero, film, img, video) => {
+/* 첫 화면: 커서로 휘저으면 대리석 밑에서 브랜드 색이 물결처럼 드러나요. top은 돌, low는 색이 들어간 같은 그림 */
+window.liquid = (hero, film, top, low) => {
   const cv = film.querySelector('canvas');
   const gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' });
   if (!gl) return;
@@ -20,9 +20,7 @@ window.liquid = (hero, film, img, video) => {
       float d=seg(u*k,a*k,b*k);
       m=max(m,on*smoothstep(r,r*.25,d));
       gl_FragColor=vec4(m,0.,0.,1.);}`;
-  const DRAW = `precision highp float;varying vec2 u;uniform sampler2D t,v;uniform vec2 px,sc,of;uniform float asp,time;${NOISE}
-    vec3 ramp(float l){vec3 c=mix(vec3(.02,.012,.012),vec3(.30,.02,.05),smoothstep(.02,.24,l));
-      c=mix(c,vec3(.83,.13,.25),smoothstep(.2,.52,l));c=mix(c,vec3(.88,.40,.24),smoothstep(.56,.8,l));return mix(c,vec3(.96,.88,.80),smoothstep(.8,1.,l));}
+  const DRAW = `precision highp float;varying vec2 u;uniform sampler2D t,v,z;uniform vec2 px,sc,of;uniform float asp,time;${NOISE}
     void main(){
       vec2 e=px*3.;
       float m=texture2D(t,u).r;
@@ -33,10 +31,9 @@ window.liquid = (hero, film, img, video) => {
       vec2 c=vec2(u.x,1.-u.y)*sc+of;
       vec2 bend=vec2(-g.x,g.y)*.05*smoothstep(.04,.3,m)*(1.-smoothstep(.55,1.,m)*.6);
       vec3 top=texture2D(v,c+bend).rgb;
-      vec3 low=texture2D(v,c-bend*.6).rgb;
-      float l=dot(low,vec3(.3,.59,.11));
-      vec3 col=mix(top,ramp(l),k);
-      col+=rim*max(0.,dot(clamp(g*4.,-1.,1.),vec2(-.6,.8)))*.22;
+      vec3 low=texture2D(z,c-bend*.6).rgb;
+      vec3 col=mix(top,low,k);
+      col+=rim*max(0.,dot(clamp(g*4.,-1.,1.),vec2(-.6,.8)))*.1;
       gl_FragColor=vec4(col,1.);}`;
   /* 물감판은 되도록 16비트로 써서 계단 무늬를 없애요 */
   const hf = gl.getExtension('OES_texture_half_float'), fine = hf && gl.getExtension('OES_texture_half_float_linear') && gl.getExtension('EXT_color_buffer_half_float');
@@ -60,8 +57,7 @@ window.liquid = (hero, film, img, video) => {
     [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
     return t;
   };
-  const pic = tex();
-  const load = s => { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, pic); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, s); };
+  const load = (unit, im) => { gl.activeTexture(unit); const t = tex(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); return t; };
   let W, H, sw, sh, pair = [];
   const size = () => {
     const d = Math.min(devicePixelRatio || 1, 1.5);
@@ -77,7 +73,7 @@ window.liquid = (hero, film, img, video) => {
     });
   };
   size(); addEventListener('resize', size);
-  load(img);
+  const stone = load(gl.TEXTURE1, top), tint = load(gl.TEXTURE2, low);
   let mouse = null, seen = -1e9, from = null, live = true, id = 0, t0 = performance.now(), prev = 0, lag = 16, count = 0, off = false;
   hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse = [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height]; seen = performance.now(); }, { passive: true });
   /* 아무도 만지지 않을 때는 로고 기울기의 빛줄기가 9초마다 한 번 지나가요 */
@@ -104,12 +100,11 @@ window.liquid = (hero, film, img, video) => {
     gl.uniform1i(sim.l.t, 0); gl.uniform2f(sim.l.px, 1 / sw, 1 / sh); gl.uniform1f(sim.l.asp, W / H); gl.uniform1f(sim.l.time, s);
     gl.uniform2fv(sim.l.a, a); gl.uniform2fv(sim.l.b, at); gl.uniform1f(sim.l.r, idle ? .1 : W < H ? .15 : .18); gl.uniform1f(sim.l.on, on);
     gl.drawArrays(gl.TRIANGLES, 0, 3); pair.reverse();
-    if (video.readyState > 1 && !video.paused) load(video);
-    const iw = 1600, ih = 914, z = Math.max(W / iw, H / ih), sx = W / (iw * z), sy = H / (ih * z);
+    const iw = top.naturalWidth, ih = top.naturalHeight, z = Math.max(W / iw, H / ih), sx = W / (iw * z), sy = H / (ih * z);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.useProgram(draw.p);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pair[0].t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, pic);
-    gl.uniform1i(draw.l.t, 0); gl.uniform1i(draw.l.v, 1); gl.uniform2f(draw.l.px, 1 / sw, 1 / sh); gl.uniform1f(draw.l.asp, W / H); gl.uniform1f(draw.l.time, s);
-    gl.uniform2f(draw.l.sc, sx, sy); gl.uniform2f(draw.l.of, (1 - sx) * .6, (1 - sy) * .4);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pair[0].t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, stone); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tint);
+    gl.uniform1i(draw.l.t, 0); gl.uniform1i(draw.l.v, 1); gl.uniform1i(draw.l.z, 2); gl.uniform2f(draw.l.px, 1 / sw, 1 / sh); gl.uniform1f(draw.l.asp, W / H); gl.uniform1f(draw.l.time, s);
+    gl.uniform2f(draw.l.sc, sx, sy); gl.uniform2f(draw.l.of, (1 - sx) * .5, (1 - sy) * .3);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     cv.classList.add('on');
   };

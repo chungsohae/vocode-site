@@ -64,9 +64,7 @@ h1,h2{font-weight:600;letter-spacing:-.055em;line-height:1.08}
 /* 첫 화면 */
 .hero{position:sticky;top:0;height:100svh;min-height:600px;background:var(--black);color:#fff;overflow:hidden}
 .film{position:absolute;inset:0;will-change:transform}
-.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
-.film video{opacity:0;transition:opacity .8s}
-.film video.on{opacity:1}
+.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(rgba(5,4,4,0),rgba(5,4,4,.5) 45%,rgba(5,4,4,.96));pointer-events:none}
 .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:170px;z-index:1;background:linear-gradient(rgba(5,4,4,.8),rgba(5,4,4,0));pointer-events:none}
 .hero .copy{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(28px,5.5vh,64px);
@@ -75,7 +73,7 @@ h1,h2{font-weight:600;letter-spacing:-.055em;line-height:1.08}
 .hero .acts{flex:none;display:flex;gap:16px}
 .hero .acts .btn{min-width:190px}
 .hero .pull{transition:color .45s var(--ease),transform .5s var(--ease)}
-.hero .btn.line{background:var(--black)}
+.hero:not(.light) .btn.line{background:var(--black)}
 
 /* 글줄이 아래에서 올라오는 등장 */
 .rise>span{display:block;overflow:hidden;padding:.06em 0 .12em;margin-bottom:-.18em}
@@ -117,6 +115,8 @@ h1,h2{font-weight:600;letter-spacing:-.055em;line-height:1.08}
 .introing .intro[hidden]{display:grid}
 .introing body{overflow:hidden}
 .intro video{width:min(100vw,100svh);height:min(100vw,100svh);object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 86%,transparent);mask:radial-gradient(closest-side,#000 86%,transparent)}
+/* 세로 화면에서는 예전처럼 화면을 꽉 채워요 */
+@media (orientation:portrait){.intro video{width:100%;height:100%;-webkit-mask:none;mask:none}}
 .intro.out{opacity:0;background:var(--black)}
 .intro button{position:absolute;right:var(--pad);bottom:clamp(24px,5vh,48px);padding:16px 0;color:rgba(255,255,255,.75);font-weight:500}
 
@@ -234,7 +234,7 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.16)}
 .spin .ring li{position:absolute;width:var(--w);left:calc(var(--w)/-2);top:calc(var(--w)*-.709);transform-style:preserve-3d}
 .spin .ring img{backface-visibility:hidden}
 .spin .ring a{display:block;transform-style:preserve-3d}
-.spin .ring a::after{content:"";position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;background:linear-gradient(48.4deg,#151516 0 44%,#D3213F 44% 47%,#151516 47% 50%,#E07A4A 50% 53%,#151516 53%)}
+.spin .ring a::after{content:"";position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;background:#0B0B0C}
 .rows{list-style:none;margin:clamp(40px,7vh,80px) var(--pad) 0;border-bottom:1px solid var(--rule)}
 .rows a{display:grid;grid-template-columns:7fr 2fr 3fr;gap:4px 24px;align-items:baseline;padding:clamp(16px,2.6vh,24px) 0;border-top:1px solid var(--rule);transition:color .3s,padding .6s var(--ease)}
 .rows b{font-size:clamp(1.3rem,2.3vw,2.2rem);font-weight:600;letter-spacing:-.05em;line-height:1.2}
@@ -267,3 +267,13 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.16)}
   .rows b{grid-column:1/-1}
   .drum.spin{height:460px;margin-top:0}
 }
+
+/* 밝은 대리석 첫 화면 */
+.hero.light{background:#EDECEA;color:var(--ink)}
+.light::before{display:none}
+.light .plane::after{display:none}
+.light .lead{color:#3D3E42}
+.light .btn{background:var(--ink);color:#fff}
+.light .btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media (hover:hover){.light .btn.line:hover{color:#fff}}
+.nav.on-light{color:var(--ink)}

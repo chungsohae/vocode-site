@@ -30,8 +30,8 @@
 </header>
 <main id="main">
 
-  <section class="hero" data-zone="hero">
-    <div class="plane"><div class="film"><img src="assets/marble.jpg" alt="" fetchpriority="high" /><video muted loop playsinline preload="none" data-src="assets/marble.mp4" aria-hidden="true"></video><canvas aria-hidden="true"></canvas></div>
+  <section class="hero light" data-zone="hero">
+    <div class="plane"><div class="film"><picture><source media="(orientation:portrait)" srcset="assets/hero/3-m.jpg" /><img src="assets/hero/3-pc.jpg" alt="" fetchpriority="high" /></picture><canvas aria-hidden="true"></canvas></div>
     <div class="copy">
       <div>
         <h1 class="xl rise" data-in><span><span>마케팅</span></span><span><span>이제 AI로</span></span><span><span>직접 하세요</span></span></h1>
@@ -149,6 +149,7 @@
     <a href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카카오톡</a>
   </nav>
 </footer>
+<script>(function(){var v=(location.search.match(/[?&]v=([123])/)||[])[1];if(!v)return;var s=document.querySelector('.film source'),i=document.querySelector('.film img');s.srcset='assets/hero/'+v+'-m.jpg';i.src='assets/hero/'+v+'-pc.jpg';document.querySelector('.hero').classList.toggle('light',v!=='1')})()</script>
 <script src="assets/liquid.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
