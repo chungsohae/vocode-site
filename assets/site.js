@@ -11,19 +11,6 @@
   /* 카드 묶음 */
   $$('.offer,.proof,.ways').forEach(g => $$('article', g).forEach((e, i) => { e.classList.add('step'); e.style.setProperty('--i', i); io.observe(e); }));
 
-  /* 첫 화면의 주요 버튼 하나만 커서에 살짝 끌려와요 */
-  const pull = $('.hero .btn:not(.line)');
-  if (pull && !calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    pull.classList.add('pull');
-    const box = pull.parentElement;
-    addEventListener('pointermove', e => {
-      const r = box.getBoundingClientRect(), w = pull.offsetWidth, h = pull.offsetHeight;
-      const x = e.clientX - (r.left + pull.offsetLeft - box.offsetLeft + w / 2), y = e.clientY - (r.top + h / 2);
-      const near = Math.abs(x) < w / 2 + 72 && Math.abs(y) < h / 2 + 72;
-      pull.style.transform = near ? `translate(${clamp(x * .06, -6, 6).toFixed(1)}px,${clamp(y * .1, -5, 5).toFixed(1)}px)` : '';
-    }, { passive: true });
-  }
-
   /* 스크롤하면 켜지는 문장: 낱말로 쪼개요 */
   const say = $('.say p');
   let words = [];
@@ -91,14 +78,6 @@
     see.observe(board);
   }
 
-  /* 후기와 성과: 커서를 따라 판이 기울어요 */
-  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if (!calm && fine) $$('.proof article').forEach(a => {
-    a.addEventListener('transitionend', e => { if (e.target === a) a.style.transitionDelay = '0s'; });
-    a.addEventListener('pointermove', e => { const r = a.parentElement.getBoundingClientRect(), x = (e.clientX - r.left - a.offsetLeft + a.parentElement.offsetLeft) / a.offsetWidth - .5, y = (e.clientY - r.top) / a.offsetHeight - .5; a.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg)`; $('.plate', a).style.transform = 'translateZ(36px)'; });
-    a.addEventListener('pointerleave', () => { a.style.transform = ''; $('.plate', a).style.transform = ''; });
-  });
-
   /* 전자책: 원통을 돌려요 */
   const drum = $('.drum');
   if (drum && !calm) {
@@ -135,67 +114,25 @@
   }
 
   /* 스크롤에 물린 것들 */
-  const nav = $('.nav'), turn = $('.turn'), hero = $('.hero');
-  const slit = $$('.slit i'), A = $$('.turn .a span'), B = $('.turn .b');
-  const both = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const zones = $$('[data-zone]');
+  const nav = $('.nav'), hero = $('.hero');
   let last = scrollY;
   function onScroll() {
     const y = scrollY, vh = innerHeight;
     if (Math.abs(y - last) > 6) { nav.classList.toggle('away', y > last && y > 120); last = y; }
-    let zone = zones[0];
-    zones.forEach(z => { if (z.getBoundingClientRect().top <= 40) zone = z; });
-    let tone = zone && zone.dataset.zone;
     if (say) {
       const r = say.getBoundingClientRect(), p = clamp((vh * .82 - r.top) / (r.height + vh * .32)), n = Math.round(p * words.length);
       words.forEach((w, i) => w.classList.toggle('lit', i < n));
     }
-    if (turn) {
-      const r = turn.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh));
-      /* 선이 먼저 그어지고(0에서 0.2), 그 선이 벌어져요 */
-      const line = ease(clamp(p / .18)), hair = 3 / (Math.max(innerWidth, vh) * 2);
-      slit.forEach((b, i) => {
-        const o = both(clamp((p - .2 - i * .035) / .42)), last = i === slit.length - 1;
-        b.style.transform = `scale(${line},${last ? o : Math.max(o, i === 3 ? hair : 0)})`;
-      });
-      const away = both(clamp((p - .16) / .4));
-      A[0].style.transform = `translate(${away * 40}vw,${-away * 36}vh)`; A[1].style.transform = `translate(${-away * 40}vw,${away * 36}vh)`;
-      B.style.opacity = clamp((p - .58) / .12);
-      B.style.transform = `scale(${1.12 - ease(clamp((p - .56) / .3)) * .12})`;
-      if (zone === turn) tone = p > .46 ? 'black' : 'paper';
-    }
-    nav.classList.toggle('on-light', tone === 'hero' && hero.classList.contains('light'));
-    nav.classList.toggle('on-paper', tone === 'paper');
-    nav.classList.toggle('on-black', tone === 'black');
   }
   let queued = false;
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; onScroll(); }); } };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); onScroll();
 
-  /* 첫 화면: 스크롤하면 천천히 뒤로 물러나요 */
   if (!hero) return;
   const net = navigator.connection, slow = net && (net.saveData || /2g/.test(net.effectiveType));
-  const film = $('.film', hero), plane = $('.plane', hero);
-  if (!calm) {
-    const move = () => {
-      const p = clamp(scrollY / innerHeight);
-      hero.style.visibility = scrollY > innerHeight * 1.1 ? 'hidden' : '';
-      plane.style.transform = p ? `translateZ(${-p * 340}px) rotateX(${(p * 16).toFixed(2)}deg)` : '';
-      plane.style.opacity = 1 - p * .55;
-    };
-    addEventListener('scroll', () => requestAnimationFrame(move), { passive: true }); move();
-  }
   const show = () => {
     $$('[data-in]', hero).forEach(e => e.classList.add('in'));
     hero.classList.add('live');
-    if (calm || slow) return;
-    /* 색이 들어간 그림은 나중에 받아요 */
-    const im = $('img', film), low = new Image();
-    let wet, up = true;
-    const pour = () => { try { wet = window.liquid && liquid(hero, film, im, low); if (wet && !up) wet(false); } catch (e) {} };
-    const next = () => { low.onload = pour; low.src = im.currentSrc.replace('.jpg', '-c.jpg'); };
-    im.complete ? next() : im.addEventListener('load', next, { once: true });
-    addEventListener('scroll', () => { const on = scrollY < innerHeight; if (on !== up) { up = on; if (wet) wet(on); } }, { passive: true });
   };
 
   /* 인트로: 한 번 방문에 한 번만 */
