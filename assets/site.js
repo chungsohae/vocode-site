@@ -63,7 +63,7 @@
   /* 전자책: 원통을 돌려요 */
   const drum = $('.drum');
   if (drum && !calm) {
-    const ring = $('.ring', drum), cards = $$('li', ring), rows = $$('.rows li'), N = cards.length, S = 360 / N;
+    const ring = $('.ring', drum), cards = $$('li', ring), rows = $$('.rows')[0].querySelectorAll('li'), N = cards.length, S = 360 / N;
     drum.classList.add('spin');
     let ang = 0, goal = null, vel = 0, held = null, moved = 0, auto = true, R = 0, vis = true;
     const fit = () => {
@@ -82,7 +82,7 @@
       const front = ((Math.round(-ang / S) % N) + N) % N;
       if (moved > 5 || i !== front) { e.preventDefault(); if (moved <= 5) to(i); }
     }));
-    rows.forEach((r, i) => { if (i < N) ['pointerenter', 'focusin'].forEach(k => r.addEventListener(k, () => to(i))); });
+    rows.forEach((r, i) => { if (i < 3) ['pointerenter', 'focusin'].forEach(k => r.addEventListener(k, () => to(i))); });
     new IntersectionObserver(e => vis = e[0].isIntersecting).observe(drum);
     setInterval(() => { if (auto && vis) goal = (Math.round((goal ?? ang) / S) - 1) * S; }, 3200);
     const spin = () => {
@@ -91,7 +91,7 @@
       if (goal !== null) ang += (goal - ang) * .09; 
       ring.style.transform = `translateZ(${-R}px) rotateY(${ang}deg)`;
       const front = ((Math.round(-ang / S) % N) + N) % N;
-      rows.forEach((r, i) => r.classList.toggle('at', i === front));
+      rows.forEach((r, i) => r.classList.toggle('at', i === front % 3));
     };
     spin();
   }
@@ -102,7 +102,7 @@
   function onScroll() {
     const y = scrollY, vh = innerHeight;
     if (Math.abs(y - last) > 6) { nav.classList.toggle('away', y > last && y > 120); last = y; }
-    if (talk) talk.classList.toggle('on', y > vh * .8 && pick.getBoundingClientRect().top > vh * .6);
+    if (talk) talk.classList.toggle('on', y > vh * .6 && pick.getBoundingClientRect().top > vh * .6);
   }
   let queued = false;
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; onScroll(); }); } };
