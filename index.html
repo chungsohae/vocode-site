@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-v="1">
+<html lang="ko" class="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,11 +9,11 @@
 <meta property="og:description" content="대행사가 하던 일을 하루 20분으로 줄여 드립니다 어려우시면 저희가 맡겠습니다" />
 <meta property="og:image" content="https://www.vmcode.app/assets/og.jpg" />
 <meta property="og:type" content="website" />
+<meta name="theme-color" content="#000000" />
 <link rel="canonical" href="https://www.vmcode.app/" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="stylesheet" href="assets/font/WantedSansVariable.css" />
 <link rel="stylesheet" href="assets/site.css" />
-<script>(function(d){var v=(location.search.match(/[?&]v=([123])/)||[])[1];try{v?sessionStorage.vt=v:v=sessionStorage.vt}catch(e){}d.dataset.v=v||1})(document.documentElement)</script>
 <script>(function(d){d.classList.add('js');try{if(!sessionStorage.vm&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('introing')}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
@@ -33,8 +33,6 @@
   <section class="hero">
     <div class="art" aria-hidden="true">
       <div class="logo"><img src="assets/logo/stripes.webp" width="880" height="810" alt="" /><img src="assets/logo/lion.webp" width="880" height="810" alt="" /></div>
-      <svg class="bars" viewBox="0 0 390 460"><path d="M60-160 960 856M-40-160 860 856M-140-160 760 856M-240-160 660 856"/></svg>
-      <i class="slash"></i>
     </div>
     <div class="copy">
       <div>
@@ -56,6 +54,10 @@
     <div class="head">
       <h2 class="lg rise" data-in><span><span>입력하면</span></span><span><span>바로 나옵니다</span></span></h2>
       <a class="go" href="books.html">방법은 전자책에 있습니다<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
+    </div>
+    <div class="kind" role="group" aria-label="업종 고르기">
+      <span>어떤 가게를 하세요</span>
+      <div><button type="button" aria-pressed="true">식당</button><button type="button" aria-pressed="false">카페</button><button type="button" aria-pressed="false">미용실</button><button type="button" aria-pressed="false">학원</button></div>
     </div>
     <div class="desk">
       <div class="tabs" role="tablist" aria-label="직접 하는 일">
@@ -103,6 +105,15 @@
         <p>가게를 함께 들여다보고<br/>무엇부터 할지 순서를 정합니다<br/>실행은 직접 하셔도, 맡기셔도 됩니다</p>
       </article>
     </div>
+    <div class="flow">
+      <h3>맡기시면 이렇게 진행합니다</h3>
+      <ol>
+        <li><b>상담</b><p>카톡으로 가게 이름과 고민을 듣습니다</p></li>
+        <li><b>가게 점검</b><p>플레이스, 블로그, 광고를 하나씩 살펴봅니다</p></li>
+        <li><b>계획과 견적</b><p>할 일과 비용을 먼저 보여드립니다</p></li>
+        <li><b>실행</b><p>확인하신 내용대로 시작합니다</p></li>
+      </ol>
+    </div>
     <div class="proof" id="reviews">
       <article>
         <img src="assets/proof/reviews.jpg" width="1080" height="1350" alt="고객이 보낸 카톡과 리뷰 캡처 모음" loading="lazy" />
@@ -132,6 +143,7 @@
   </section>
 
 </main>
+<a class="talk" href="https://pf.kakao.com/_PxhTPn/chat" target="_blank" rel="noopener">카톡으로 상담하기<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
 <footer>
   <div>
     <a class="mark" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><g stroke-linecap="square" stroke-width="2.6" fill="none"><path stroke="#D3213F" d="M9.6 2.8 23 18"/><path stroke="currentColor" d="M5.2 4.6 19.4 20.8"/><path stroke="#D3213F" d="M3.6 9.6 14.6 22"/><path stroke="#E07A4A" d="M3.2 15.6 9.4 22.6"/></g></svg>VMcode</a>
