@@ -112,7 +112,7 @@ section.trust{padding-top:clamp(40px,6vh,72px)}
 /* 경력과 숫자. 크몽 프로필(kmong.com/@vmcode)과 같게 유지해요 */
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(20px,2.4vw,40px);margin-top:clamp(32px,6vh,72px)}
 .nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;border-top:1px solid var(--rule);padding:20px 0 clamp(24px,5vh,56px)}
-.nums dd{font-size:clamp(2.6rem,5.6vw,5.25rem);font-weight:700;letter-spacing:-.05em;line-height:1.1}
+.nums dd{white-space:nowrap;font-size:clamp(2.6rem,5.6vw,5.25rem);font-weight:700;letter-spacing:-.05em;line-height:1.1}
 .nums dt,.past dt{color:var(--dim)}
 .past div{display:grid;grid-template-columns:1fr 3fr;gap:clamp(20px,2.4vw,40px);padding:20px 0;border-top:1px solid var(--rule)}
 .past{border-bottom:1px solid var(--rule)}
@@ -179,6 +179,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .nav nav .pc{display:none}
   .hero{min-height:680px}
   .nums{grid-template-columns:1fr 1fr}
+  .nums dd{font-size:clamp(2rem,11vw,3.5rem)}
   .past div{grid-template-columns:72px 1fr}
   .split a{flex-direction:column;align-items:flex-start}
   .logo{right:auto;left:50%;translate:-50%;top:calc(64px + 2vh);height:auto;width:min(68vw,34vh)}
