@@ -298,7 +298,7 @@ add({
 창가 자리에서 드시면 더 좋아요
 오후 3시까지는 자리가 여유 있어요
 
-#분당카페 #서현카페 #비오는날카페 #따뜻한커피 #창가자리 #카페추천 #분당카페</textarea><p class="hint">지우고 내 글을 입력하세요</p></div>
+#연남카페 #연남동카페 #비오는날카페 #따뜻한커피 #창가자리 #카페추천 #연남카페</textarea><p class="hint">지우고 내 글을 입력하세요</p></div>
     <div class="box"><p class="lb">피드에서 처음 보이는 모습</p><div class="ig"><p></p><small>더 보기</small></div><div data-list></div>
     <button class="go" data-clean>해시태그 정리하고 복사하기</button><p class="hint">겹치는 태그를 빼고 앞에서부터 5개만 글 끝에 모아요</p></div></div>`,
   run(root) {
@@ -319,37 +319,6 @@ add({
       const body = text.value.replace(TAG, '').replace(/[ \t]+$/gm, '').replace(/ {2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
       text.value = [body, tags.join(' ')].filter(Boolean).join('\n\n'); draw(); copy(text.value);
     };
-  },
-});
-
-// 표현 기준: 공정거래위원회 경제적 이해관계 표시 안내서, 추천 보증 심사지침(2024.12.1 시행)
-const VAGUE = [[/체험단/, '체험단'], [/원고료\s*지급/, '원고료 지급'], [/#?\b(AD|PR|sp|spon|sponsor(ed)?|advertisement|collaboration|ambassador)\b/i, '영어 표시'], [/thanks\s*to/i, 'Thanks to'], [/받을\s*수\s*있/, '받을 수 있음 같은 조건부 표현']];
-const CLEAR = /광고|협찬|(제공|지원|대가|원고료|수수료|할인|광고비)[을를]?\s*받/;
-const AD_LINE = { free: '[광고] 업체에서 제품이나 서비스를 무료로 제공받아 썼어요', pay: '[광고] 업체에서 돈을 받고 썼어요', sale: '[광고] 업체에서 할인을 받고 썼어요', link: '[광고] 이 링크로 사면 제가 수수료를 받아요' };
-add({
-  id: 'ad', icon: 'seal-check', name: '광고 표시 확인', desc: '협찬받은 글, 표시를 제대로 했는지 봐요',
-  html: `<div class="cols"><div class="box">${seg('adGot', '무엇을 받았어요?', [['free', '무료 제공'], ['pay', '돈'], ['sale', '할인'], ['link', '링크 수수료']])}
-    <p class="lb">첫 줄에 이렇게 쓰세요</p><p class="out" data-line></p><button data-line-copy style="margin-top:10px">복사</button>
-    <label for="adText">쓴 글을 붙여넣으면 확인해 드려요</label><textarea id="adText">체험단으로 다녀온 서현역 맛집이에요
-고기가 정말 부드럽고 반찬도 다양했어요</textarea><p class="hint">지우고 내 글을 입력하세요</p></div>
-    <div class="box"><p class="say" data-say></p><div data-list></div>
-    <p class="lb">영상이라면</p><p>제목이나 영상 안에 표시하고, 영상 전체가 광고면 시작과 끝에 넣고 중간에도 반복하세요</p>
-    <p class="hint">공정거래위원회 안내를 바탕으로 한 간단 확인이에요, 법률 판단은 아니에요<br><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1575/2-3-1-5/parsed/content.view.html" target="_blank" rel="noopener">기준 보기, 찾기쉬운 생활법령</a></p></div></div>`,
-  run(root) {
-    const q = s => root.querySelector(s);
-    const draw = () => {
-      q('[data-line]').textContent = AD_LINE[picked(root, 'adGot')];
-      const s = q('#adText').value.trim(), first = s.split('\n').slice(0, 1).join(''), start = [...first].slice(0, 80).join('');
-      if (!s) { q('[data-say]').textContent = '글을 입력해 주세요'; q('[data-say]').className = 'say'; q('[data-list]').innerHTML = ''; return; }
-      const maybe = /받을\s*수\s*있/.test(start), clear = CLEAR.test(start) && !maybe, later = CLEAR.test(s), bad = VAGUE.filter(([r]) => r.test(s)).map(v => v[1]);
-      q('[data-say]').className = `say ${clear ? 'good' : 'bad'}`;
-      q('[data-say]').textContent = clear ? '첫 줄에 광고 표시가 있어요' : later && !maybe ? '표시가 너무 뒤에 있어요' : '첫 줄에 광고 표시가 없어요';
-      q('[data-list]').innerHTML = todo([
-        [clear ? 'ok' : '', clear ? '제목이나 글 첫 부분에 두는 게 기준이에요, 잘하셨어요' : '추천 문장을 글 맨 첫 줄이나 제목에 넣으세요, 더 보기를 눌러야 보이면 부족해요'],
-        ...bad.map(b => ['', `${b}만으로는 부족해요, 무엇을 받았는지 한글로 쓰세요`]),
-      ]);
-    };
-    root.addEventListener('input', draw); q('[data-line-copy]').onclick = () => copy(q('[data-line]').textContent); draw();
   },
 });
 

@@ -45,13 +45,13 @@ const many = 'accept="image/*" multiple';
 
 // ---------- 블로그 글쓰기 ----------
 add({
-  id: 'ai', icon: 'magic-wand', name: '글 주문서 만들기', desc: '챗GPT에 붙여넣으면 글 한 편이 나오는 주문서',
+  id: 'ai', icon: 'magic-wand', name: '블로그 초안 쓰기', desc: '챗GPT에 붙여넣으면 초안이 나와요',
   html: `<div class="cols"><div class="box">${seg('aiKind', '어떤 글이에요?', [['visit', '방문 후기'], ['shop', '내 가게 소개'], ['info', '정보 글'], ['insta', '인스타 글'], ['reels', '릴스 대본'], ['tube', '유튜브 제목, 설명']])}
-    <label for="aiKey">검색어나 주제</label><input id="aiKey" placeholder="서현역 오리고기" maxlength="40">
-    <label for="aiMemo">메모</label><textarea id="aiMemo" placeholder="직접 겪은 것만 짧게 적어주세요&#10;토요일 저녁 6시, 20분 기다림&#10;훈제오리 한 마리, 겉이 바삭함&#10;주차는 건물 뒤 3대"></textarea>
+    <label for="aiKey">검색어나 주제</label><input id="aiKey" placeholder="연남동 칼국수" maxlength="40">
+    <label for="aiMemo">메모</label><textarea id="aiMemo" placeholder="직접 겪은 것만 짧게 적어주세요&#10;토요일 저녁 6시, 20분 기다림&#10;바지락칼국수, 면이 쫄깃함&#10;주차는 건물 뒤 3대"></textarea>
     <div data-photo><label for="aiPhoto">사진 수</label><input id="aiPhoto" type="number" inputmode="numeric" min="0" max="50" value="10"></div>
     ${seg('aiTone', '말투', [['해요체로 친구에게 말하듯', '편하게'], ['해요체로 차분하고 친절하게', '친절하게'], ['습니다체로 믿음직하게', '정중하게']])}</div>
-    <div class="box"><p class="lb">글 주문서</p><p class="out" data-out style="max-height:420px;overflow:auto"></p><button class="go" data-go>주문서 복사하기</button>
+    <div class="box"><p class="lb">AI에 붙여넣을 글</p><p class="out" data-out style="max-height:420px;overflow:auto"></p><button class="go" data-go>복사하기</button>
     <p class="lb">복사했으면 여기에 붙여넣으세요</p><div class="seg"><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT</a><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">클로드</a><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이</a></div>
     <p class="hint">나온 글은 사실이 맞는지 읽고, 내 말로 고친 다음 올려주세요</p></div></div>`,
   run(root) {
@@ -89,8 +89,8 @@ ${n ? `- 사진 ${n}장이 들어갈 자리에 (사진 1: 어떤 사진) 이렇�
 });
 
 add({
-  id: 'blog', icon: 'article', name: '글자 수, 키워드 세기', desc: '몇 자인지, 검색어가 몇 번 나오는지 세요',
-  html: `<div class="cols"><div class="box"><label for="blKey">검색어</label><input id="blKey" placeholder="서현역 오리고기" maxlength="40">
+  id: 'blog', icon: 'article', name: '글쓰기 최적화', desc: '몇 자인지, 검색어가 몇 번 나오는지 세요',
+  html: `<div class="cols"><div class="box"><label for="blKey">검색어</label><input id="blKey" placeholder="연남동 칼국수" maxlength="40">
     <label for="blTitle">제목</label><input id="blTitle" maxlength="200"><label for="blText">본문</label><textarea id="blText" style="height:300px" placeholder="쓴 글을 여기에 붙여넣으세요"></textarea></div>
     <div class="box"><span class="big" data-n>0자</span><div data-facts></div><div data-list></div>
     <p class="hint">네이버가 정한 합격 기준은 공개된 게 없어요, 여기 나오는 말은 읽기 편한 글을 위한 추천이에요</p></div></div>`,
@@ -115,7 +115,7 @@ add({
 });
 
 add({
-  id: 'rename', icon: 'images', name: '사진 이름 한 번에 바꾸기', desc: '이름, 용량, 위치 정보까지 한 번에 정리해요',
+  id: 'rename', icon: 'images', name: '사진 세탁하기', desc: '이름, 용량, 위치 정보까지 한 번에 정리해요',
   html: `<div class="cols"><div class="box">${upload('rnFile', '사진 여러 장 넣기', '50장까지', many)}
     <label for="rnName">새 이름</label><input id="rnName" value="사진" maxlength="60" autocomplete="off"><p class="hint" data-ex></p>
     ${seg('rnOrder', '번호 순서', [['pick', '넣은 순서'], ['name', '이름 순서'], ['time', '날짜 순서']])}
@@ -177,9 +177,9 @@ const LOOKS = {
   },
 };
 add({
-  id: 'cover', icon: 'image-square', name: '블로그 대표 사진 만들기', desc: '사진에 제목만 얹으면 대표 사진이 돼요',
+  id: 'cover', icon: 'image-square', name: '블로그 썸네일 만들기', desc: '사진에 제목만 얹으면 썸네일이 돼요',
   html: `<div class="cols"><div class="box">${upload('cvFile', '사진 넣기', '없으면 색 배경으로 만들어요')}
-    <label for="cvTitle">큰 글자</label><textarea id="cvTitle" style="height:92px" maxlength="60">서현역 오리고기
+    <label for="cvTitle">큰 글자</label><textarea id="cvTitle" style="height:92px" maxlength="60">연남동 칼국수
 혼자 가도 좋았어요</textarea>
     <label for="cvSmall">작은 글자</label><input id="cvSmall" value="주차부터 메뉴까지" maxlength="30">
     ${seg('cvLook', '모양', [['band', '아래 색판'], ['center', '가운데 크게'], ['paper', '흰 종이']])}
@@ -201,97 +201,71 @@ add({
       LOOKS[look](c, S, { h: lines.length * gap, draw(x, y, color, align) { c.font = `800 ${size}px ${FONT}`; c.fillStyle = color; c.textAlign = align; lines.forEach((l, i) => c.fillText(l, x, y + i * gap)); } }, small, col);
       const f = await toFile(cv, 'cover.jpg'); if (my !== turn) return;
       file = f; const old = q('[data-img] img'); if (old) URL.revokeObjectURL(old.src);
-      q('[data-img]').innerHTML = `<img src="${URL.createObjectURL(f)}" alt="만든 대표 사진">`;
+      q('[data-img]').innerHTML = `<img src="${URL.createObjectURL(f)}" alt="만든 썸네일">`;
     };
     root.addEventListener('input', async e => { if (e.target.type === 'file') { if (!e.target.files[0]) return; img = await readImage(e.target.files[0]); } draw(); });
     q('[data-save]').onclick = () => save([file]); draw();
   },
 });
 
+// 글자 새기기. 미리보기와 저장본이 같은 그림을 쓴다
+function stamp(c, w, h, { text, pos, size, dim }) {
+  const px = Math.max(12, Math.min(w, h) * size * 1.2);
+  c.save(); c.font = `700 ${px}px ${FONT}`; c.fillStyle = '#fff'; c.globalAlpha = dim; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = px / 5; c.textBaseline = 'middle';
+  if (pos === 'br') { c.textAlign = 'right'; c.fillText(text, w - px * .8, h - px, w * .9); }
+  if (pos === 'c') { c.textAlign = 'center'; c.fillText(text, w / 2, h / 2, w * .9); }
+  if (pos === 'all' && text) { c.translate(w / 2, h / 2); c.rotate(-.4); c.textAlign = 'center'; const X = c.measureText(text).width + px * 3, Y = px * 4, far = Math.hypot(w, h) / 2; for (let y = -Math.ceil(far / Y); y * Y < far; y++) for (let x = -Math.ceil(far / X); x * X < far; x++) c.fillText(text, x * X + (y & 1) * X / 2, y * Y); }
+  c.restore();
+}
 add({
   id: 'mark', icon: 'stamp', name: '사진에 이름 넣기', desc: '여러 장에 내 이름을 한 번에 새겨요',
   html: `<div class="cols"><div class="box">${upload('mkFile', '사진 여러 장 넣기', '30장까지', many)}
     <label for="mkText">넣을 글자</label><input id="mkText" value="내 블로그 이름" maxlength="30">
     ${seg('mkPos', '자리', [['br', '오른쪽 아래'], ['c', '가운데'], ['all', '전체에 반복']])}
-    <div class="f"><label for="mkSize">글자 크기</label><input type="range" id="mkSize" min="2" max="10" value="4"></div>
-    <div class="f"><label for="mkDim">진하기</label><input type="range" id="mkDim" min="15" max="100" value="70"></div></div>
-    <div class="box one"><p class="say" data-say>사진을 넣으면 여기에 나와요</p><div class="shots"></div>${saveMany}</div></div>`,
+    <div class="f"><label for="mkSize">글자 크기 <b data-size></b></label><input type="range" id="mkSize" min="2" max="14" value="6"></div>
+    <div class="f"><label for="mkDim">불투명도 <b data-dim></b></label><input type="range" id="mkDim" min="5" max="100" step="5" value="70"></div></div>
+    <div class="box one"><p class="say" data-say>사진을 넣으면 여기에 나와요</p><canvas data-view style="display:block;width:100%;margin-top:14px" role="img" aria-label="미리보기"></canvas>${saveMany}</div></div>`,
   run(root) {
-    const q = s => root.querySelector(s);
-    let list = [], files = [], turn = 0, wait;
+    const q = s => root.querySelector(s), view = q('[data-view]');
+    let list = [], files = [], first = null, turn = 0, wait;
+    const now = () => ({ text: q('#mkText').value.trim(), pos: picked(root, 'mkPos'), size: +q('#mkSize').value / 100, dim: +q('#mkDim').value / 100 });
+    // 조절하는 동안 첫 사진에 바로 보여준다
+    const look = () => {
+      q('[data-dim]').textContent = `${q('#mkDim').value}%`; q('[data-size]').textContent = q('#mkSize').value;
+      const s = first ? Math.min(1, 1080 / Math.max(first.width, first.height)) : 1, w = first ? Math.round(first.width * s) : 1080, h = first ? Math.round(first.height * s) : 720;
+      if (view.width !== w || view.height !== h) { view.width = w; view.height = h; }
+      const c = view.getContext('2d');
+      if (first) c.drawImage(first, 0, 0, w, h); else { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#8b8e95'); g.addColorStop(1, '#3a3c41'); c.fillStyle = g; c.fillRect(0, 0, w, h); }
+      stamp(c, w, h, now());
+    };
     const draw = async () => {
       if (!list.length) return;
-      const my = ++turn, text = q('#mkText').value.trim(), pos = picked(root, 'mkPos'), size = +q('#mkSize').value / 100, dim = +q('#mkDim').value / 100, next = [];
-      q('[data-done]').hidden = true;
-      try { await document.fonts.load(`700 40px ${FONT}`, text); } catch {}
+      const my = ++turn, how = now(), next = [];
+      try { await document.fonts.load(`700 40px ${FONT}`, how.text); } catch {}
+      if (my !== turn) return;
+      look();
       await eachPhoto(list, async img => {
         if (my !== turn) return;
-        const s = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.round(img.naturalWidth * s), h = Math.round(img.naturalHeight * s), cv = canvas(w, h), c = cv.getContext('2d'), px = Math.max(12, Math.min(w, h) * size * 1.2);
-        c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.drawImage(img, 0, 0, w, h);
-        c.font = `700 ${px}px ${FONT}`; c.fillStyle = '#fff'; c.globalAlpha = dim; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = px / 5; c.textBaseline = 'middle';
-        if (pos === 'br') { c.textAlign = 'right'; c.fillText(text, w - px * .8, h - px, w * .9); }
-        if (pos === 'c') { c.textAlign = 'center'; c.fillText(text, w / 2, h / 2, w * .9); }
-        if (pos === 'all') { c.translate(w / 2, h / 2); c.rotate(-.4); c.textAlign = 'center'; const X = c.measureText(text).width + px * 3, Y = px * 4, far = Math.hypot(w, h) / 2; for (let y = -Math.ceil(far / Y); y * Y < far; y++) for (let x = -Math.ceil(far / X); x * X < far; x++) c.fillText(text, x * X + (y & 1) * X / 2, y * Y); }
-        next.push(await toFile(cv, `photo_${String(next.length + 1).padStart(2, '0')}.jpg`));
+        const s = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.round(img.naturalWidth * s), h = Math.round(img.naturalHeight * s), cv = canvas(w, h), c = cv.getContext('2d');
+        c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.drawImage(img, 0, 0, w, h); stamp(c, w, h, how);
+        next.push(await toFile(cv, `photo_${String(next.length + 1).padStart(2, '0')}.jpg`)); cv.width = 0;
       });
       if (my !== turn || !next.length) return;
-      files = next; q('[data-say]').textContent = `${files.length}장에 넣었어요`;
-      q('.shots').querySelectorAll('img').forEach(i => URL.revokeObjectURL(i.src));
-      q('.shots').innerHTML = files.map((f, i) => `<img src="${URL.createObjectURL(f)}" alt="${i + 1}번째 사진">`).join('');
-      q('[data-done]').hidden = false;
+      files = next; q('[data-say]').textContent = `${files.length}장에 넣었어요`; q('[data-done]').hidden = false;
     };
-    root.addEventListener('input', e => { if (e.target.type === 'file') { if (!e.target.files.length) return; list = [...e.target.files].slice(0, 30); } clearTimeout(wait); wait = setTimeout(draw, 300); });
-    readySave(root, () => files);
+    root.addEventListener('input', async e => {
+      turn++; q('[data-done]').hidden = true; clearTimeout(wait);
+      if (e.target.type === 'file') {
+        if (!e.target.files.length) { q('[data-done]').hidden = !files.length; return; }
+        const mine = list = [...e.target.files].slice(0, 30); files = []; first = null; q('[data-say]').textContent = '넣는 중이에요';
+        for (const f of mine) { let img; try { img = await readImage(f); } catch { continue; } if (mine !== list) return; const s = Math.min(1, 1080 / Math.max(img.naturalWidth, img.naturalHeight)), cv = canvas(Math.round(img.naturalWidth * s), Math.round(img.naturalHeight * s)); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(img.src); first = cv; break; }
+      }
+      look(); clearTimeout(wait); wait = setTimeout(draw, 300);
+    });
+    readySave(root, () => files); look(); document.fonts.load(`700 40px ${FONT}`, '내').then(look).catch(() => {});
   },
 });
 
 
 // ---------- 플레이스, 키워드 ----------
 
-add({
-  id: 'rank', icon: 'chart-line-up', name: '플레이스 순위 기록장', desc: '오늘 순위만 적으면 오르내림을 그래프로 쌓아줘요',
-  html: `<div class="cols"><div class="box"><label for="rkShop">가게 이름</label><input id="rkShop" maxlength="30" placeholder="우리 가게"><label for="rkKey">검색어</label><input id="rkKey" maxlength="30" placeholder="서현역 맛집">
-    <button data-map style="width:100%;margin-top:10px">네이버 지도에서 순위 보기</button><p class="hint">광고라고 적힌 가게는 빼고 위에서 몇 번째인지 세어주세요</p>
-    <label for="rkDate">날짜</label><input type="date" id="rkDate">${money('rkN', '몇 위예요?', 0, '위')}<button class="go" data-add>기록하기</button></div>
-    <div class="box"><div data-pick></div><div data-out></div><p class="hint">기록은 이 기기에만 남아요, 인터넷 기록을 지우면 같이 지워지니 가끔 복사해 두세요</p></div></div>`,
-  run(root) {
-    const q = s => root.querySelector(s), KEY = 'rank-notes';
-    let db = {}, now = '';
-    try { db = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-    const store = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { toast('이 브라우저에서는 저장이 막혀 있어요'); } };
-    const today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-    q('#rkDate').value = q('#rkDate').max = today;
-    const day = s => `${+s.slice(5, 7)}월 ${+s.slice(8)}일`;
-    const chart = list => { // 1위가 맨 위
-      const W = 520, H = 230, L = 44, R = 20, T = 18, B = 32, ranks = list.map(p => p[1]), lo = Math.max(1, Math.min(...ranks) - 1), hi = Math.max(lo + 3, Math.max(...ranks) + 1), t0 = Date.parse(list[0][0]), t1 = Date.parse(list.at(-1)[0]);
-      const x = d => t1 === t0 ? (L + W - R) / 2 : L + (Date.parse(d) - t0) / (t1 - t0) * (W - L - R), y = r => T + (r - lo) / (hi - lo) * (H - T - B), ticks = [...new Set([lo, Math.round((lo + hi) / 2), hi])];
-      return `<svg class="line" viewBox="0 0 ${W} ${H}" role="img" aria-label="순위 그래프, 위로 갈수록 높은 순위">${ticks.map(t => `<path d="M${L} ${y(t)}H${W - R}"/><text x="${L - 8}" y="${y(t) + 5}" text-anchor="end">${t}위</text>`).join('')}
-        <text x="${L}" y="${H - 6}">${day(list[0][0])}</text>${t1 > t0 ? `<text x="${W - R}" y="${H - 6}" text-anchor="end">${day(list.at(-1)[0])}</text>` : ''}
-        <polyline points="${list.map(p => `${x(p[0])},${y(p[1])}`).join(' ')}"/>${list.map(p => `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="5"/><circle class="hit" cx="${x(p[0])}" cy="${y(p[1])}" r="16" data-tip="${day(p[0])} ${p[1]}위"/>`).join('')}</svg>`;
-    };
-    const draw = () => {
-      const names = Object.keys(db); if (!db[now]) now = names.at(-1) || '';
-      q('[data-pick]').innerHTML = names.length > 1 ? seg('rkPick', '볼 기록', names.map(n => [esc(n), esc(n)]), names.indexOf(now)) : '';
-      if (!now) return q('[data-out]').innerHTML = '<p class="say">첫 기록을 남기면 여기에 그래프가 생겨요</p>';
-      const list = Object.entries(db[now]).sort(([a], [b]) => a < b ? -1 : 1), last = list.at(-1), prev = list.at(-2), diff = prev ? prev[1] - last[1] : 0;
-      q('[data-out]').innerHTML = `<p class="lb">${esc(now)}</p><span class="big">${last[1]}위</span><p class="say ${diff > 0 ? 'good' : diff < 0 ? 'bad' : ''}">${!prev ? '첫 기록이에요, 다음에 또 적으면 비교해 드려요' : diff > 0 ? `지난번보다 ${diff}계단 올랐어요` : diff < 0 ? `지난번보다 ${-diff}계단 내려갔어요` : '지난번과 같아요'}</p>${chart(list)}<p class="hint" data-tipline aria-live="polite">점을 누르면 그날 순위가 나와요</p>
-        <div class="lines">${list.slice(-10).reverse().map(([d, r]) => `<div><span>${day(d)} ${r}위</span><button data-del="${d}" aria-label="${day(d)} 기록 지우기">지우기</button></div>`).join('')}</div><button class="go" data-out-copy>전체 기록 복사하기</button>`;
-    };
-    root.addEventListener('change', e => { if (e.target.name === 'rkPick') { now = e.target.value; draw(); } });
-    const tip = e => { const t = e.target.dataset?.tip; if (t) q('[data-tipline]').textContent = t; };
-    root.addEventListener('pointerover', tip);
-    root.addEventListener('click', e => {
-      tip(e);
-      const d = e.target.dataset;
-      if (d.del) { delete db[now][d.del]; if (!Object.keys(db[now]).length) delete db[now]; store(); draw(); }
-      if ('outCopy' in d) copy(['가게와 검색어\t날짜\t순위', ...Object.entries(db).flatMap(([n, l]) => Object.entries(l).sort().map(([a, r]) => `${n}\t${a}\t${r}`))].join('\n'));
-    });
-    q('[data-map]').onclick = () => { const k = q('#rkKey').value.trim(); if (!k) return toast('검색어를 먼저 적어주세요'); open(`https://map.naver.com/p/search/${encodeURIComponent(k)}`, '_blank', 'noopener'); };
-    q('[data-add]').onclick = () => {
-      const s = q('#rkShop').value.trim(), k = q('#rkKey').value.trim(), d = q('#rkDate').value, r = val(q('#rkN'));
-      if (!s || !k || !d || !r) return toast('가게, 검색어, 날짜, 순위를 모두 적어주세요');
-      now = `${s}, ${k}`; (db[now] ||= {})[d] = r; store(); q('#rkN').value = ''; draw(); toast('기록했어요');
-    };
-    draw();
-  },
-});
