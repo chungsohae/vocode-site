@@ -4,6 +4,9 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => 1 - Math.pow(1 - t, 3);
 
+  /* 폰에서는 챗봇에 말을 보내며 열어서 답이 바로 나와요. PC는 이 주소를 지원하지 않아요 */
+  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) $$('a[data-say]').forEach(a => { a.href = 'https://pf.kakao.com/talk/bot/_PxhTPn/' + encodeURIComponent(a.dataset.say); });
+
   /* 등장 */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
   $$('[data-in]').forEach(e => { if (!e.closest('.hero')) io.observe(e); });
