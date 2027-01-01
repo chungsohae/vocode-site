@@ -102,6 +102,11 @@
     spin();
   }
 
+  /* 카톡에 갔다가 돌아오면 아이폰이 버튼 바탕을 안 그릴 때가 있어서 다시 그려요 */
+  const redraw = () => $$('.split a,.btn').forEach(b => { b.style.backgroundImage = 'none'; void b.offsetWidth; requestAnimationFrame(() => b.style.backgroundImage = ''); });
+  addEventListener('pageshow', e => { if (e.persisted) redraw(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) redraw(); });
+
   /* 스크롤에 물린 것들 */
   const nav = $('.nav'), hero = $('.hero'), talk = $('.talk'), pick = $('.warm') || $('.pick');
   let last = scrollY;

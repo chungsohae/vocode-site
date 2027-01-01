@@ -1,7 +1,7 @@
 /* 홈페이지는 검정, 전자책 페이지는 읽기 쉽게 흰색(.light). 글자, 간격, 줄은 함께 써요 */
 :root{
   --bg:#000;--fg:#fff;--dim:rgba(255,255,255,.68);--rule:rgba(255,255,255,.2);
-  --accent:#FA8F3C;--fill:linear-gradient(100deg,#F2643C,#F9A926);--on:#0B0B0C;
+  --accent:#FA8F3C;--on:#0B0B0C;
   --pad:clamp(24px,5vw,80px);--gap:clamp(96px,16vh,176px);
   --ease:cubic-bezier(.2,.75,.15,1);
 }
@@ -49,8 +49,8 @@ h3{font-size:clamp(1.45rem,2.3vw,2.25rem)}
 .hero .lead{color:var(--fg);font-weight:600;margin-bottom:clamp(10px,1.8vh,20px)}
 .hero .fact{margin-top:clamp(12px,2vh,24px);color:var(--dim)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,20px);margin-top:clamp(24px,5vh,56px)}
-.split a{display:flex;align-items:center;justify-content:space-between;gap:4px 24px;padding:clamp(16px,2.8vh,32px) clamp(16px,2.2vw,32px);background:var(--fg);color:var(--bg);transition:background-color .35s,color .35s}
-.split a+a{background:var(--fill);color:var(--on)}
+.split a{display:flex;align-items:center;justify-content:space-between;gap:4px 24px;padding:clamp(16px,2.8vh,32px) clamp(16px,2.2vw,32px);background:var(--fg);color:var(--bg)}
+.split a+a{background:#F7922F linear-gradient(100deg,#F2643C,#F9A926);color:var(--on)}
 .split b{display:flex;align-items:center;gap:.6em;font-size:clamp(1.35rem,2.3vw,2.25rem);font-weight:700;letter-spacing:-.045em;line-height:1.3}
 .split svg{width:.8em;height:.8em;transition:transform .45s var(--ease)}
 .split span{font-weight:500}
@@ -116,7 +116,7 @@ html:not(.js) .job{visibility:visible;grid-area:auto;margin-bottom:48px}
 main:has(>.warm:last-child)~footer{margin-top:0}
 .ask{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:clamp(32px,6vh,64px)}
 .ask p{font-size:clamp(1.35rem,2.3vw,2.25rem);font-weight:600;letter-spacing:-.045em}
-.ask .btn{min-height:80px;min-width:min(100%,420px);font-size:1.2em;background:var(--fill);color:var(--on)}
+.ask .btn{min-height:80px;min-width:min(100%,420px);font-size:1.2em;background:#F7922F linear-gradient(100deg,#F2643C,#F9A926);color:var(--on)}
 @media (hover:hover){.ask .btn:hover{background:#fff;color:#0B0B0C}}
 .free{display:block;margin-top:clamp(56px,10vh,112px)}
 .free b{display:flex;align-items:center;gap:.6em;font-size:clamp(1.45rem,2.3vw,2.25rem);font-weight:700;letter-spacing:-.045em}
@@ -125,7 +125,7 @@ main:has(>.warm:last-child)~footer{margin-top:0}
 .free img{width:100%;height:auto;display:block}
 @media (hover:hover){.free:hover svg{transform:translateX(6px)}}
 .pick{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
-.pick .btn{min-height:80px;min-width:min(100%,420px);font-size:1.2em;background:var(--fill);color:var(--on)}
+.pick .btn{min-height:80px;min-width:min(100%,420px);font-size:1.2em;background:#F7922F linear-gradient(100deg,#F2643C,#F9A926);color:var(--on)}
 
 /* 휴대폰에서 따라다니는 상담 버튼 */
 .talk{display:none}
