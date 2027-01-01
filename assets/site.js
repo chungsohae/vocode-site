@@ -11,10 +11,10 @@
   /* 카드 묶음 */
   $$('.offer,.proof,.ways').forEach(g => $$('article', g).forEach((e, i) => { e.classList.add('step'); e.style.setProperty('--i', i); io.observe(e); }));
 
-  /* 직접: 사장님이 입력하면 AI가 쓰고, 사장님이 확인해요 */
+  /* 한 줄 입력하고 만들기를 누르면 글 한 편이 펼쳐져요 */
   const board = $('.board');
   if (board) {
-    const jobs = $$('.job', board), tabs = $$('.tabs button'), ok = $('.ok', board);
+    const jobs = $$('.job', board), tabs = $$('.tabs button');
     /* 글자마다 나눠 두고, 읽어 주는 기기에는 온전한 문장을 줘요 */
     const fill = (p, html) => {
       p.innerHTML = html;
@@ -27,7 +27,7 @@
       }) : box.append(nd.cloneNode()));
       p.replaceChildren(sr, box);
     };
-    jobs.forEach(x => $$('p', x).forEach(p => fill(p, p.innerHTML)));
+    jobs.forEach(x => $$('p,h3', x).forEach(p => fill(p, p.innerHTML)));
     let run = 0;
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const type = async (p, id, ms) => {
@@ -38,25 +38,31 @@
         if (k % 2 === 0) await wait(ms);
       }
     };
+    let own = false;
     const play = async n => {
-      const id = ++run, job = jobs[n];
-      jobs.forEach((x, i) => { x.classList.toggle('open', i === n); });
+      const id = ++run, job = jobs[n], hit = $('.put button', job);
+      jobs.forEach((x, i) => { x.classList.toggle('open', i === n); x.classList.remove('made'); });
       tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; });
-      if (calm) { ok.classList.add('yes'); return; }
+      if (calm) { job.classList.add('made'); return; }
       $$('i', job).forEach(c => c.classList.add('off'));
-      ok.classList.remove('yes');
-      await wait(350); await type($('.put p', job), id, 60);
-      await wait(600); await type($('.get p', job), id, 45);
-      await wait(700); if (id === run) ok.classList.add('yes');
+      await wait(300); await type($('.put p', job), id, 50);
+      await wait(350); if (id !== run) return;
+      hit.classList.add('hit'); await wait(220); hit.classList.remove('hit');
+      if (id !== run) return;
+      job.classList.add('made');
+      await wait(450); await type($('.get h3', job), id, 30); await type($('.get p', job), id, 18);
+      /* 손대지 않으면 세 가지를 한 번씩만 보여줘요 */
+      await wait(3200); if (id === run && !own && n < jobs.length - 1) play(n + 1);
     };
+    jobs.forEach((x, i) => $('.put button', x).addEventListener('click', () => { own = true; play(i); }));
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => play(i));
+      t.addEventListener('click', () => { own = true; play(i); });
       t.addEventListener('keydown', e => {
         const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (d) { e.preventDefault(); const k = (i + d + tabs.length) % tabs.length; tabs[k].focus(); play(k); }
+        if (d) { e.preventDefault(); own = true; const k = (i + d + tabs.length) % tabs.length; tabs[k].focus(); play(k); }
       });
     });
-    const see = new IntersectionObserver(e => { if (e[0].isIntersecting) { see.disconnect(); if (!run) play(0); } }, { threshold: .35 });
+    const see = new IntersectionObserver(e => { if (e[0].isIntersecting) { see.disconnect(); if (!run) play(0); } }, { threshold: .2 });
     see.observe(board);
   }
 
@@ -97,7 +103,7 @@
   }
 
   /* 스크롤에 물린 것들 */
-  const nav = $('.nav'), hero = $('.hero'), talk = $('.talk'), pick = $('.red') || $('.pick');
+  const nav = $('.nav'), hero = $('.hero'), talk = $('.talk'), pick = $('.warm') || $('.pick');
   let last = scrollY;
   function onScroll() {
     const y = scrollY, vh = innerHeight;
