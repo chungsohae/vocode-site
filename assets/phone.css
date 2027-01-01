@@ -1,0 +1,44 @@
+/* 휴대폰 첫 페이지의 움직임. 값(--p 0에서 1)은 phone.js가 스크롤에 맞춰 넣어요 */
+
+/* 로고: 줄무늬에 두께를 주고 사자를 앞으로 띄운 입체. 가만히 있을 때도 천천히 돌아요 */
+.mo .art{opacity:calc(1 - var(--p,0)*.9)}
+.mo .logo{perspective:760px}
+.mo .logo .turn,.mo .logo .sway{position:absolute;inset:0;transform-style:preserve-3d}
+.mo .logo .turn{transform:translate3d(0,calc(var(--p,0)*26vh),calc(var(--p,0)*260px)) rotateX(calc(var(--p,0)*38deg)) rotateY(calc(var(--drag,0)*1deg + var(--p,0)*-34deg));will-change:transform}
+.mo .live .logo .sway{animation:sway 9s 1.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:none}28%{transform:rotateY(-24deg) rotateX(5deg)}72%{transform:rotateY(24deg) rotateX(-4deg)}}
+.mo .logo .deep{opacity:0;transform:translateZ(calc(var(--z)*-2px));filter:brightness(.34);transition:opacity .5s 1.3s}
+.mo .live .logo .deep{opacity:1}
+.mo .live .logo .lion{transform:translateZ(calc(30px + var(--p,0)*90px))}
+.mo .hero{touch-action:pan-y}
+.mo .hero .copy{transform:translate3d(0,calc(var(--p,0)*-7vh),0)}
+
+/* 제목: 스크롤을 따라 한 글자씩 켜져요 */
+.mo .lit.rise>span{overflow:visible}
+.mo .lit.rise>span>span{transform:none;transition:none}
+.mo .lit i{font-style:normal;opacity:clamp(.14,calc((var(--p,0)*1.25 - var(--n))*5),1)}
+
+/* 후기 위로 성과가 덮여 올라오고, 후기는 뒤로 물러나요 */
+.mo .proof{display:block;perspective:900px}
+.mo .proof article{position:sticky;top:max(72px,calc((100svh - 125vw)/2));opacity:1;transition:none;transform-origin:50% 0}
+.mo .proof article:first-child{transform:translate3d(0,calc(var(--p,0)*-18px),0) scale(calc(1 - var(--p,0)*.12)) rotateX(calc(var(--p,0)*-9deg));filter:brightness(calc(1 - var(--p,0)*.65))}
+.mo .proof article+article{margin-top:22vh;transform:none;box-shadow:0 -24px 60px #000}
+
+/* 도매 상품: 접혀 있던 줄이 펴져요 */
+.mo .goods li{perspective:700px}
+.mo .goods a{transform-origin:50% 0;transform:rotateX(calc((1 - var(--p,1))*-68deg));opacity:calc(.1 + var(--p,1)*.9)}
+
+/* 전자책: 겹쳐 세운 세 권이 입체로 펼쳐져요. 다 펼치면 제목이 모두 보여요 */
+.mo .free span{perspective:800px}
+.mo .free img{--q:calc(1 - var(--p,1));position:relative}
+.mo .free img:nth-child(1){transform:translate3d(calc(var(--q)*92%),calc(var(--q)*24px),calc(var(--q)*-70px)) rotateY(calc(var(--q)*58deg)) rotateZ(calc(var(--q)*-7deg))}
+.mo .free img:nth-child(2){z-index:1;transform:translate3d(0,0,calc(var(--q)*130px)) rotateY(calc(var(--q)*-16deg))}
+.mo .free img:nth-child(3){transform:translate3d(calc(var(--q)*-92%),calc(var(--q)*24px),calc(var(--q)*-70px)) rotateY(calc(var(--q)*-58deg)) rotateZ(calc(var(--q)*7deg))}
+
+/* 누르면 살짝 들어갔다가 튕겨 나와요 */
+.mo :is(.split a,.btn,.sns a,.menu a,.go){transition:transform .5s cubic-bezier(.2,1.7,.4,1),background-color .3s,color .3s;-webkit-tap-highlight-color:transparent}
+.mo :is(.split a,.btn,.sns a):active{transform:scale(.95);transition-duration:.09s}
+.mo :is(.menu a,.go):active{transform:translateX(8px);transition-duration:.09s}
+.mo .talk{-webkit-tap-highlight-color:transparent}
+.mo .talk svg{transition:transform .5s cubic-bezier(.2,1.7,.4,1)}
+.mo .talk:active svg{transform:translateX(8px);transition-duration:.09s}
