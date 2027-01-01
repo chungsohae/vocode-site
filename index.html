@@ -139,5 +139,9 @@
   </div>
 </footer>
 <script src="assets/site.js" defer></script>
+<script>
+/* 폰에서는 챗봇에 "메뉴"를 보내며 열어서 답과 버튼이 바로 나오게 (PC는 이 주소를 지원하지 않음) */
+if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.querySelectorAll('a[href*="chat?bot=true"]').forEach(a => { a.href = 'https://pf.kakao.com/talk/bot/_PxhTPn/' + encodeURIComponent('메뉴'); });
+</script>
 </body>
 </html>
