@@ -199,8 +199,22 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .rows em{font-style:normal;font-weight:500;color:var(--dim);text-align:right}
 @media (hover:hover){.rows a:hover{padding-left:16px}}
 
+/* 무료 도구 목록. 첫 페이지, 자료실, 도구 페이지가 같이 써요 */
+.ic{display:inline-block;flex:none;width:26px;height:26px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.menu{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,64px)}
+.menu a{display:flex;align-items:center;gap:18px;min-height:76px;border-top:1px solid var(--rule);font-weight:600;font-size:1.1em;letter-spacing:-.03em;line-height:1.35;transition:padding .6s var(--ease)}
+.menu a svg{width:1em;height:1em;margin-left:auto;flex:none;color:var(--dim)}
+@media (hover:hover){.menu a:hover{padding-left:12px}}
+.shelf>.menu{margin:0 var(--pad)}
+.menu .all a{color:var(--dim)}
+.kits .menu{margin-top:clamp(32px,5vh,64px)}
+.paper .split a+a{background:#F7922F linear-gradient(100deg,#F2643C,#F9A926)}
+main:has(>.kits:last-child)~footer{margin-top:0}
+
 @media (max-width:860px){
   .nav{height:64px}
+  .menu{grid-template-columns:minmax(0,1fr)}
+  .menu a{min-height:68px}
   .nav nav .pc{display:none}
   .hero{min-height:680px}
   .nums{grid-template-columns:1fr 1fr}
