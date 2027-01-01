@@ -11,7 +11,7 @@
 const crypto = require("crypto");
 
 const CONSULT_LINK = "https://pf.kakao.com/_PxhTPn/chat";
-const SITE_LINK = "https://vocode-site.vercel.app/main.html#library";
+const SITE_LINK = "https://vmcode.app/books.html";
 const PREFIXES = ["검색량", "키워드", "조회"];
 
 // 사용자가 보낸 문장에서 조회할 키워드만 꺼냅니다.
@@ -111,7 +111,7 @@ function kakaoReply(text, withButtons = true) {
         description: "업종과 지역을 알려주시면 함께 봐 드립니다.",
         buttons: [
           { action: "webLink", label: "1:1 상담 신청", webLinkUrl: CONSULT_LINK },
-          { action: "webLink", label: "무료 자료 보기", webLinkUrl: SITE_LINK },
+          { action: "webLink", label: "무료 자료실", webLinkUrl: SITE_LINK },
         ],
       },
     });
