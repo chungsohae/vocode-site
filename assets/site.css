@@ -186,6 +186,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .stock .rows{margin:clamp(32px,5vh,64px) 0 0}
 .goods a{padding:clamp(18px,3vh,28px) 0}
 .rows.goods .kit{aspect-ratio:auto;height:44px;background:none;color:var(--accent);justify-content:start;font-size:1.05em}
+.rows.goods em{color:var(--fg);font-weight:700;font-size:1.1em;white-space:nowrap}
 .rows b{text-wrap:balance;font-size:clamp(1.35rem,2vw,1.9rem);font-weight:700;letter-spacing:-.035em;line-height:1.35}
 .rows em{font-style:normal;font-weight:500;color:var(--dim);text-align:right}
 @media (hover:hover){.rows a:hover{padding-left:16px}}
