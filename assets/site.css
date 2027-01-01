@@ -116,7 +116,7 @@ html:not(.js) .job{visibility:visible;grid-area:auto;margin-bottom:48px}
 main:has(>.warm:last-child)~footer{margin-top:0}
 .ask{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:clamp(32px,6vh,64px)}
 .ask p{font-size:clamp(1.35rem,2.3vw,2.25rem);font-weight:600;letter-spacing:-.045em}
-.ask .btn{min-height:80px;min-width:min(100%,420px);font-size:1.2em;background:#F7922F linear-gradient(100deg,#F2643C,#F9A926);color:var(--on)}
+.ask .btn{min-height:80px;font-size:1.2em;background:#F7922F linear-gradient(100deg,#F2643C,#F9A926);color:var(--on)}
 @media (hover:hover){.ask .btn:hover{background:#fff;color:#0B0B0C}}
 .free{display:block;margin-top:clamp(56px,10vh,112px)}
 .free b{display:flex;align-items:center;gap:.6em;font-size:clamp(1.45rem,2.3vw,2.25rem);font-weight:700;letter-spacing:-.045em}
@@ -125,7 +125,12 @@ main:has(>.warm:last-child)~footer{margin-top:0}
 .free img{width:100%;height:auto;display:block}
 @media (hover:hover){.free:hover svg{transform:translateX(6px)}}
 .pick{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
-.pick .btn{min-height:80px;min-width:min(100%,420px);font-size:1.2em;background:#F7922F linear-gradient(100deg,#F2643C,#F9A926);color:var(--on)}
+.cta{display:grid;gap:12px;width:min(100%,420px)}
+.sns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sns a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;font-weight:600;box-shadow:inset 0 0 0 1px var(--rule);transition:background-color .3s,color .3s}
+.sns svg{width:22px;height:22px;flex:none}
+@media (hover:hover){.sns a:hover{background:var(--fg);color:var(--bg)}}
+.pick .btn{min-height:80px;font-size:1.2em;background:#F7922F linear-gradient(100deg,#F2643C,#F9A926);color:var(--on)}
 
 /* 휴대폰에서 따라다니는 상담 버튼 */
 .talk{display:none}
@@ -163,8 +168,6 @@ main:has(>.warm:last-child)~footer{margin-top:0}
 footer{margin-top:var(--gap);border-top:1px solid var(--rule);color:var(--dim);padding:48px var(--pad) 40px;font-size:.94rem;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
 footer .mark{color:var(--fg);margin-bottom:24px}
 footer address{font-style:normal;line-height:1.85}
-footer nav{display:flex;gap:24px}
-footer nav a{color:var(--fg);padding:10px 0}
 footer a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* 전자책: 기울어진 원통에 감긴 표지 */
@@ -211,6 +214,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .talk svg{width:1.05em;height:1.05em;color:#F9A926}
   .talk.on{transform:none;visibility:visible}
   .pick,.ask{flex-direction:column;align-items:stretch}
+  .cta{width:100%}
   .offer article{grid-template-columns:1fr}
   .proof{grid-template-columns:1fr;margin-inline:calc(var(--pad)*-1)}
   .rows a{grid-template-columns:76px 1fr;gap:6px 18px;align-items:start}
