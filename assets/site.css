@@ -107,17 +107,16 @@ html:not(.js) .job{visibility:visible;grid-area:auto;margin-bottom:48px}
 .offer{border-bottom:1px solid var(--rule)}
 .offer article{display:grid;grid-template-columns:7fr 5fr;gap:16px clamp(24px,5vw,80px);padding:clamp(32px,5.5vh,64px) 0;border-top:1px solid var(--rule)}
 .offer p{color:var(--dim)}
-/* 첫 화면 두 갈래의 색이 아래로 이어져요. 직접 하기는 흰 칸, 맡기기는 주황 칸 */
+/* 직접 하기는 흰 칸, 맡기기는 검은 칸. 주황은 바탕에 깔지 않고 누르는 곳에만 써요 */
 .seen{padding-bottom:var(--gap)!important}
 .paper,.warm,.ink{padding-bottom:var(--gap)!important;background:var(--bg);color:var(--fg)}
 .paper{--bg:#fff;--fg:#0B0B0C;--dim:#55585D;--rule:rgba(11,11,12,.18);--accent:#BF470D}
 .ink{--bg:#000;--fg:#fff;--dim:rgba(255,255,255,.68);--rule:rgba(255,255,255,.28);--accent:#FA8F3C;margin-top:var(--gap)}
-.warm{--fg:#0B0B0C;--dim:#0B0B0C;--rule:rgba(11,11,12,.32);--accent:#0B0B0C;background:var(--fill)}
 .warm .offer{margin-top:clamp(32px,6vh,72px)}
-.warm+*,main:has(>.warm:last-child)~footer{margin-top:0;border-top:0}
+main:has(>.warm:last-child)~footer{margin-top:0}
 .ask{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:clamp(32px,6vh,64px)}
 .ask p{font-size:clamp(1.35rem,2.3vw,2.25rem);font-weight:600;letter-spacing:-.045em}
-.ask .btn{min-height:80px;min-width:min(100%,420px);font-size:1.2em;background:#0B0B0C;color:#fff}
+.ask .btn{min-height:80px;min-width:min(100%,420px);font-size:1.2em;background:var(--fill);color:var(--on)}
 @media (hover:hover){.ask .btn:hover{background:#fff;color:#0B0B0C}}
 .free{display:block;margin-top:clamp(56px,10vh,112px)}
 .free b{display:flex;align-items:center;gap:.6em;font-size:clamp(1.45rem,2.3vw,2.25rem);font-weight:700;letter-spacing:-.045em}
@@ -208,8 +207,8 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .logo{right:auto;left:50%;translate:-50%;top:calc(64px + 2vh);height:auto;width:min(68vw,34vh)}
   .proof .plate{inset:19% 12% 18%}
   .put p{padding:16px}
-  .talk{display:flex;align-items:center;justify-content:space-between;position:fixed;z-index:20;inset:auto 0 0;padding:0 var(--pad) env(safe-area-inset-bottom);height:calc(60px + env(safe-area-inset-bottom));background:var(--fill);color:var(--on);font-weight:600;transform:translateY(101%);visibility:hidden;transition:transform .5s var(--ease),visibility .5s}
-  .talk svg{width:1.05em;height:1.05em}
+  .talk{display:flex;align-items:center;justify-content:space-between;position:fixed;z-index:20;inset:auto 0 0;padding:0 var(--pad) env(safe-area-inset-bottom);height:calc(60px + env(safe-area-inset-bottom));background:#0B0B0C;color:#fff;border-top:1px solid rgba(255,255,255,.22);font-weight:600;transform:translateY(101%);visibility:hidden;transition:transform .5s var(--ease),visibility .5s}
+  .talk svg{width:1.05em;height:1.05em;color:#F9A926}
   .talk.on{transform:none;visibility:visible}
   .pick,.ask{flex-direction:column;align-items:stretch}
   .offer article{grid-template-columns:1fr}
