@@ -68,7 +68,7 @@
     let ang = 0, goal = null, vel = 0, held = null, moved = 0, auto = true, R = 0, vis = true;
     const fit = () => {
       const w = clamp(Math.min(innerWidth * .24, drum.offsetHeight * .54), 184, 380);
-      R = Math.max(w * 1.6, Math.min(innerWidth * .42, w * 1.9));
+      R = w * 1.15;
       ring.style.setProperty('--w', w + 'px');
       cards.forEach((c, i) => c.style.transform = `rotateY(${i * S}deg) translateZ(${R}px)`);
     };
@@ -97,12 +97,12 @@
   }
 
   /* 스크롤에 물린 것들 */
-  const nav = $('.nav'), hero = $('.hero'), talk = $('.talk'), pick = $('.pick');
+  const nav = $('.nav'), hero = $('.hero'), talk = $('.talk'), pick = $('.red') || $('.pick');
   let last = scrollY;
   function onScroll() {
     const y = scrollY, vh = innerHeight;
     if (Math.abs(y - last) > 6) { nav.classList.toggle('away', y > last && y > 120); last = y; }
-    if (talk) talk.classList.toggle('on', y > vh * .6 && pick.getBoundingClientRect().top > vh * .6);
+    if (talk) talk.classList.toggle('on', y > vh * .6 && pick.getBoundingClientRect().top > vh * .85);
   }
   let queued = false;
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; onScroll(); }); } };

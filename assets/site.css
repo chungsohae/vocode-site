@@ -102,7 +102,23 @@ html:not(.js) .job{visibility:visible;grid-area:auto}
 .offer{border-bottom:1px solid var(--rule)}
 .offer article{display:grid;grid-template-columns:7fr 5fr;gap:16px clamp(24px,5vw,80px);padding:clamp(32px,5.5vh,64px) 0;border-top:1px solid var(--rule)}
 .offer p{color:var(--dim)}
-section.trust{padding-top:clamp(40px,6vh,72px)}
+/* 첫 화면 두 갈래의 색이 아래로 이어져요. 직접 하기는 흰 칸, 맡기기는 빨간 칸 */
+.seen{padding-bottom:var(--gap)!important}
+.paper,.red{padding-bottom:var(--gap)!important;background:var(--bg);color:var(--fg)}
+.paper{--bg:#fff;--fg:#0B0B0C;--dim:#55585D;--rule:rgba(11,11,12,.18);--accent:#C81E3A}
+.red{--bg:#D3213F;--fg:#fff;--dim:#fff;--rule:rgba(255,255,255,.45);--accent:#fff}
+.red .offer{margin-top:clamp(32px,6vh,72px)}
+.red+*,main:has(>.red:last-child)~footer{margin-top:0;border-top:0}
+.ask{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:clamp(32px,6vh,64px)}
+.ask p{font-size:clamp(1.35rem,2.3vw,2.25rem);font-weight:600;letter-spacing:-.045em}
+.ask .btn{min-height:80px;min-width:min(100%,420px);font-size:1.2em;color:#0B0B0C}
+@media (hover:hover){.ask .btn:hover{background:#000;color:#fff}}
+.free{display:block;margin-top:clamp(56px,10vh,112px)}
+.free b{display:flex;align-items:center;gap:.6em;font-size:clamp(1.45rem,2.3vw,2.25rem);font-weight:700;letter-spacing:-.045em}
+.free svg{width:.8em;height:.8em;transition:transform .45s var(--ease)}
+.free span{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vw,24px);margin-top:clamp(16px,3vh,32px)}
+.free img{width:100%;height:auto;display:block}
+@media (hover:hover){.free:hover svg{transform:translateX(6px)}}
 .pick{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
 .pick .btn{min-height:80px;min-width:min(100%,420px);font-size:1.2em;background:var(--fill);color:#fff}
 
@@ -160,7 +176,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .spin .ring li{position:absolute;width:var(--w);left:calc(var(--w)/-2);top:calc(var(--w)*-.709);transform-style:preserve-3d}
 .spin .ring img{backface-visibility:hidden}
 .spin .ring a{display:block;transform-style:preserve-3d}
-.spin .ring a::after{content:"";position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;background:#0B0B0C}
+.spin .ring a::after{content:"";position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;background:#E4E4E6}
 .shelf .lead{padding:8px var(--pad) 0;font-size:1.15em}
 .shelf>h2{margin:clamp(56px,9vh,96px) var(--pad) 16px;font-size:clamp(1.6rem,2.6vw,2.4rem)}
 .rows{list-style:none;margin:0 var(--pad);border-bottom:1px solid var(--rule)}
@@ -190,7 +206,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .talk.on{transform:none;visibility:visible}
   .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px;border-bottom:0}
   .tabs span:first-child{font-size:1.25rem}
-  .pick{flex-direction:column;align-items:stretch}
+  .pick,.ask{flex-direction:column;align-items:stretch}
   .board{border-top:0;min-height:380px}
   .job .put{padding-top:12px}
   .offer article{grid-template-columns:1fr}
